@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>濟州聖誕四人行 · GYUL MAG.</title>
+<meta name="theme-color" content="#FF8A1E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --or:#FF8A1E; --or-soft:#FFB054; --or-pale:#FFE2BF; --or-bg:#FFF1DF; --or-ink:#A84605;
+  --ink:#141210; --paper:#FFFBF4; --mute:#5E574F; --line:#141210; --leaf:#3F8A4A;
+  --blue:#1A6699; --sun:#F6D27A; --pink:#F4C2C8; --mint:#CFE6C4;
+  --nav:54px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;font-size:15px;line-height:1.6}
+a{color:inherit}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.disp{font-family:'Black Han Sans','Noto Sans TC',sans-serif;font-weight:400;letter-spacing:.02em}
+.wrap{max-width:560px;margin:0 auto}
+
+/* nav */
+nav.top{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;background:var(--or);border-bottom:2px solid var(--line)}
+nav.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+nav.top .brand{font-size:20px;text-decoration:none}
+nav.top .links{display:flex;gap:4px}
+nav.top .links a{font-size:14px;font-weight:700;text-decoration:none;padding:8px 9px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.top .links a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+main{padding-top:var(--nav)}
+.view{display:none}
+.view.on{display:block}
+
+/* hero */
+.hero{position:relative;background:var(--or);height:430px;overflow:hidden;border-bottom:2px solid var(--line)}
+.hero svg.art{position:absolute;right:-70px;top:30px;width:400px;height:400px}
+.hero .vol{position:absolute;left:18px;top:18px;font-size:13px;letter-spacing:.14em}
+.hero .big{position:absolute;left:12px;top:42px;font-size:132px;line-height:.92;margin:0}
+.hero .ttl{position:absolute;left:18px;right:18px;bottom:20px}
+.hero h1{margin:0;font-size:31px;font-weight:900;line-height:1.15}
+.hero .meta{margin:6px 0 0;font-size:14px;font-weight:500}
+.dday{display:inline-block;margin-top:8px;background:var(--ink);color:var(--paper);padding:3px 10px;font-size:13px}
+.sway{transform-origin:200px 200px;animation:sway 7s ease-in-out infinite}
+.leaf{transform-box:fill-box;transform-origin:0% 100%;animation:leaf 3s ease-in-out infinite}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes leaf{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* sections */
+section.blk{padding:26px 18px 0}
+.sec-h{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);padding-bottom:6px;margin:0}
+.sec-h .no{font-size:30px;color:var(--or-ink)}
+.sec-h .en{font-size:18px}
+.sec-h .zh{margin-left:auto;font-size:13px;font-weight:700}
+.lead{font-size:13px;color:var(--mute);margin:8px 0 0}
+
+/* decisions */
+.dec{border:2px solid var(--line);margin-top:12px;background:#fff}
+.dec>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.dec>summary::-webkit-details-marker{display:none}
+.dec .q{font-weight:900;font-size:15px;line-height:1.4}
+.dec .when{font-size:12px;color:var(--mute);font-weight:500;display:block}
+.chip{font-size:11px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.chip.todo{background:var(--or)}
+.chip.done{background:var(--mint)}
+.dec .num{font-size:22px;color:var(--or-ink);width:30px}
+.dec .body{padding:0 14px 14px;border-top:1px dashed #C9B9A4}
+.dec .ctx{font-size:13.5px;margin:10px 0 0}
+.opt{margin-top:12px;border-left:5px solid var(--or);background:var(--or-bg);padding:10px 12px}
+.opt.b{border-left-color:var(--blue);background:#EEF4F8}
+.opt.c{border-left-color:var(--leaf);background:#EFF6EC}
+.opt h4{margin:0;font-size:14.5px}
+.opt p{margin:4px 0 0;font-size:13px}
+.opt ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.opt li{margin:2px 0}
+.pc{font-weight:700}
+.dec .note{margin:12px 0 0;font-size:12.5px;background:var(--paper);border:1px solid #E3D3BD;padding:8px 10px}
+.dec .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700}
+
+/* flights */
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.fl>div{padding:4px 12px 4px 0}
+.fl>div+div{border-left:1px solid var(--line);padding-left:12px}
+.fl .k{font-size:11px;letter-spacing:.08em;font-weight:700}
+.fl .t{font-size:34px;line-height:1.1}
+.fl .s{font-size:12.5px}
+.fl-full{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px;padding-top:10px !important;border-left:0 !important;padding-left:0 !important}
+
+/* overview day cards */
+.ov{display:grid;gap:0;margin-top:12px}
+.ov a{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.ov a:last-child{border-bottom:2px solid var(--line)}
+.ov .d{font-size:36px;line-height:1}
+.ov .d small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:700}
+.ov .h{font-weight:900;font-size:15px}
+.ov .s{font-size:12.5px;color:var(--mute)}
+.arrow{font-size:20px}
+
+/* day view */
+.dtabs{display:flex;justify-content:space-between;padding:16px 18px 0}
+.dtabs button{border:0;background:transparent;padding:0 2px 2px;font-size:42px;line-height:1;color:#A39A8E;font-family:'Black Han Sans','Noto Sans TC',sans-serif;border-bottom:5px solid transparent;min-width:56px}
+.dtabs button small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:11px;font-weight:700;margin-top:2px}
+.dtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--or)}
+.dhead{padding:12px 18px 0}
+.dhead .ttl{font-weight:900;font-size:17px;margin:0}
+.dhead .sub{font-size:13px;color:var(--mute);margin:2px 0 0}
+.mapbox{position:sticky;top:var(--nav);z-index:20;background:var(--paper);border-bottom:2px solid var(--line);margin-top:12px;padding:6px 10px 6px}
+.mapbox svg{display:block;width:100%;height:auto;max-height:150px}
+.mapnow{position:absolute;left:12px;bottom:8px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;padding:2px 8px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin{transition:transform .7s cubic-bezier(.34,1.4,.64,1)}
+.tl{padding:6px 18px 0}
+.bounce{animation:bounce .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bounce{0%{transform:translateY(18px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:translateY(0)}}
+.stop{border-top:1px solid var(--line);padding:11px 0;scroll-margin-top:260px}
+.stop:last-of-type{border-bottom:2px solid var(--line)}
+.stop.now{background:linear-gradient(90deg,var(--or-bg),transparent 80%)}
+.srow{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:start;width:100%;border:0;background:transparent;text-align:left;padding:0;min-height:44px}
+.srow .tm{font-family:'Black Han Sans','Noto Sans TC',sans-serif;font-weight:700;font-size:17px;line-height:1.5}
+.stop.now .srow .tm{color:var(--or-ink)}
+.srow .nm{font-size:15px;font-weight:700;line-height:1.45}
+.srow .ko{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.srow .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;border:1.5px solid var(--line);white-space:nowrap}
+.t-flight{background:var(--ink);color:var(--paper)}
+.t-charter{background:var(--blue);color:#fff;border-color:var(--blue)}
+.t-taxi{background:var(--sun)}
+.t-walk{background:var(--mint)}
+.t-food{background:var(--or-soft)}
+.t-spot{background:#fff}
+.t-shop{background:var(--pink)}
+.t-rest{background:#E7E1D8}
+.t-free{background:#fff;border-style:dashed}
+.t-dec{background:var(--ink);color:var(--or)}
+.t-dur{border-color:transparent;background:transparent;font-weight:500;color:var(--mute);padding-left:0}
+.plus{font-size:20px;line-height:1;transition:transform .25s}
+.stop.open .plus{transform:rotate(45deg)}
+.sdet{display:none;margin:8px 0 2px 64px}
+.stop.open .sdet{display:block}
+.sdet p{margin:0;font-size:13.5px}
+.sdet .tips{margin:8px 0 0;padding-left:18px;font-size:13px}
+.buy{margin-top:10px;background:var(--or-pale);padding:8px 10px}
+.buy b{font-family:'Black Han Sans','Noto Sans TC',sans-serif;font-weight:400;font-size:13px;letter-spacing:.04em}
+.buy ul{margin:2px 0 0;padding-left:18px;font-size:13px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lk a{font-size:12.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);padding:6px 10px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.lk a.pri{background:var(--ink);color:var(--paper)}
+.lk a.dl{background:var(--or)}
+.custom .srow .nm::after{content:' ✎';font-weight:400;color:var(--mute)}
+.addbtn{width:100%;margin-top:12px;height:50px;border:2px solid var(--line);background:var(--or);font-family:'Black Han Sans','Noto Sans TC',sans-serif;font-size:16px}
+.addform{display:none;margin-top:10px;border:2px solid var(--line);background:#fff;padding:12px}
+.addform.on{display:block}
+.addform label{display:block;font-size:12.5px;font-weight:700;margin-top:8px}
+.addform input,.addform textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);padding:8px;background:var(--paper);border-radius:0}
+.addform .row{display:flex;gap:8px;margin-top:12px}
+.addform .row button{flex:1;height:44px;border:2px solid var(--line);background:#fff;font-weight:700}
+.addform .row button.ok{background:var(--ink);color:var(--paper)}
+.delbtn{margin-top:10px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;padding:6px 10px;min-height:36px}
+.fine{font-size:12px;color:var(--mute);margin:8px 0 0}
+
+/* lists */
+.chk{list-style:none;margin:10px 0 0;padding:0}
+.chk li{border-top:1px solid #D9CBB7}
+.chk li:last-child{border-bottom:1px solid #D9CBB7}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--line);background:#fff;margin:1px 0 0;display:grid;place-content:center}
+.chk input:checked{background:var(--or)}
+.chk input:checked::after{content:'';width:10px;height:6px;border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.chk input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chk .txt{font-size:14.5px}
+.chk .txt small{display:block;font-size:12px;color:var(--mute)}
+.chk input:checked + .txt{text-decoration:line-through;color:var(--mute)}
+.subh{font-family:'Black Han Sans','Noto Sans TC',sans-serif;font-size:15px;margin:18px 0 0;letter-spacing:.04em}
+.prog{font-size:12px;font-weight:700;margin-left:6px;color:var(--or-ink)}
+.info{margin-top:12px;border:2px solid var(--line);background:#fff}
+.info h3{margin:0;padding:8px 12px;background:var(--ink);color:var(--paper);font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
+.info h3 span{font-family:'Black Han Sans','Noto Sans TC',sans-serif;font-weight:400;color:var(--or)}
+.info .in{padding:10px 12px}
+.info ul{margin:0;padding-left:18px;font-size:13.5px}
+.info li{margin:4px 0}
+.info p{margin:0 0 6px;font-size:13.5px}
+.warn{background:var(--or-pale);padding:8px 10px;font-size:13px;margin-top:8px}
+.reset{margin-top:12px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;padding:8px 12px;min-height:40px}
+
+/* stay */
+.kv{display:grid;grid-template-columns:84px 1fr;font-size:14px;margin-top:10px}
+.kv dt{font-weight:700;padding:8px 0;border-top:1px solid #D9CBB7}
+.kv dd{margin:0;padding:8px 0;border-top:1px solid #D9CBB7}
+
+footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .sway,.leaf,.twinkle,.bounce{animation:none !important}
+  .pin,.plus{transition:none !important}
+}
+@media (min-width:600px){
+  .hero{height:470px}
+  .hero svg.art{right:-20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="主選單">
+  <div class="wrap">
+    <a href="#home" class="brand disp">GYUL MAG.</a>
+    <div class="links">
+      <a href="#home" data-nav="home">總覽</a>
+      <a href="#day1" data-nav="day">行程</a>
+      <a href="#lists" data-nav="lists">清單</a>
+      <a href="#stay" data-nav="stay">住宿</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ========== HOME ========== -->
+<div class="view" id="v-home">
+  <header class="hero">
+    <svg class="art" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="sway">
+        <circle cx="200" cy="215" r="150" fill="#FFB054" stroke="#141210" stroke-width="2.5"/>
+        <g fill="#FF8A1E"><circle cx="150" cy="160" r="4"/><circle cx="240" cy="150" r="3"/><circle cx="190" cy="275" r="4"/><circle cx="270" cy="235" r="3.5"/><circle cx="130" cy="235" r="3"/><circle cx="220" cy="195" r="3"/><circle cx="165" cy="320" r="3"/></g>
+        <path d="M198 66 q2 -16 -4 -26" stroke="#141210" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path class="leaf" d="M198 60 q36 -46 90 -36 q-26 52 -90 36z" fill="#3F8A4A" stroke="#141210" stroke-width="2.5"/>
+        <path d="M206 56 q30 -20 70 -26" stroke="#141210" stroke-width="1.5" fill="none"/>
+      </g>
+      <g fill="#FFFFFF">
+        <path class="twinkle" d="M40 330 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/>
+        <path class="twinkle" style="animation-delay:.9s" d="M372 120 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/>
+        <path class="twinkle" style="animation-delay:1.6s" d="M110 380 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/>
+      </g>
+    </svg>
+    <div class="vol disp">VOL.12 · WINTER 2026 · JEJU ISSUE</div>
+    <p class="big disp" aria-hidden="true">감<br>귤</p>
+    <div class="ttl">
+      <h1>濟州聖誕四人行</h1>
+      <p class="meta">2026.12.23（三）– 12.26（六）／ 4 人 ／ Hotel Leo 3 晚</p>
+      <span class="dday disp" id="dday"></span>
+    </div>
+  </header>
+
+  <section class="blk" id="decide">
+    <h2 class="sec-h"><span class="no disp">01</span><span class="en disp">TO DECIDE</span><span class="zh">大家來決定 <span id="decCount"></span></span></h2>
+    <p class="lead">點開每一題看選項和利弊。決定好跟凱翔說，網站會更新成「已決定」。</p>
+    <div id="decList"></div>
+  </section>
+
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">02</span><span class="en disp">FLIGHT</span><span class="zh">航班</span></h2>
+    <div class="fl">
+      <div>
+        <div class="k">DEPART · 12/23（三）</div>
+        <div class="t disp">06:30</div>
+        <div class="s">台灣 → 濟州 CJU 09:20<br>4 人同班</div>
+      </div>
+      <div>
+        <div class="k">RETURN · 12/26（六）</div>
+        <div class="t disp">11:12</div>
+        <div class="s">濟州 → 台灣 12:35<br>午班 2 人・09:10 前報到</div>
+      </div>
+      <div class="fl-full">
+        <div class="k">RETURN · 12/26（六）晚班</div>
+        <div class="s"><b class="disp" style="font-size:22px">22:15</b>　濟州 → 台灣 23:45 ・ 晚班 2 人・20:15 前報到</div>
+      </div>
+    </div>
+    <p class="fine">航班號碼待補。出發前 72 小時內記得填韓國電子入境卡（見「清單」）。</p>
+  </section>
+
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">03</span><span class="en disp">ITINERARY</span><span class="zh">每日行程</span></h2>
+    <div class="ov" id="ovList"></div>
+  </section>
+
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">04</span><span class="en disp">STAY</span><span class="zh">住宿</span></h2>
+    <div class="ov"><a href="#stay"><span class="d disp" style="font-size:26px">LEO</span><span><span class="h">Hotel Leo 호텔 레오</span><br><span class="s">蓮洞・機場約 10 分鐘・3 晚不換飯店</span></span><span class="arrow" aria-hidden="true">→</span></a></div>
+  </section>
+</div>
+
+<!-- ========== DAY ========== -->
+<div class="view" id="v-day">
+  <div class="dtabs" role="tablist" aria-label="選擇日期" id="dtabs"></div>
+  <div class="dhead"><p class="ttl" id="dTitle"></p><p class="sub" id="dSub"></p></div>
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 840 454" role="img" aria-label="濟州島地圖，標示目前行程位置"></svg>
+    <span class="mapnow" id="mapNow"></span>
+  </div>
+  <div class="tl" id="tl"></div>
+</div>
+
+<!-- ========== LISTS ========== -->
+<div class="view" id="v-lists">
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">01</span><span class="en disp">TO DO</span><span class="zh">行前待辦<span class="prog" id="p-todo"></span></span></h2>
+    <ul class="chk" id="todoList"></ul>
+  </section>
+
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">02</span><span class="en disp">BEFORE YOU GO</span><span class="zh">出發前須知</span></h2>
+
+    <div class="info"><h3>入境韓國 <span>ENTRY</span></h3><div class="in">
+      <ul>
+        <li><b>K-ETA：不用申請。</b>韓國法務部已把台灣等地區的 K-ETA 豁免延長到 2027/12/31。</li>
+        <li><b>電子入境卡（e-Arrival Card）：一定要填。</b>2026/1/1 起紙本入境卡取消，入境前 72 小時內（韓國時間）上網免費填寫。我們 12/23 09:20 抵達，所以 <b>12/20 09:20 以後</b>才能填。填完把 QR code／PDF 截圖存手機。</li>
+        <li>護照效期要 6 個月以上（回程 12/26 起算）。</li>
+      </ul>
+      <div class="lk"><a class="pri" href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener">電子入境卡官網</a></div>
+    </div></div>
+
+    <div class="info"><h3>手機 App <span>APPS</span></h3><div class="in">
+      <ul>
+        <li><b>Naver Map 或 Kakao Map</b>：韓國的 Google 地圖不能開車／步行導航，查路線、找店用這兩個。店名前加「제주」比較好搜。</li>
+        <li><b>Kakao T</b>：叫計程車。4 人加行李叫大型車（TaxiXL）或分兩台。平安夜很難叫車，提早叫。</li>
+        <li><b>Papago</b>：翻譯，拍照翻譯菜單很好用。</li>
+        <li><b>Catchtable</b>：韓國訂位 App，被褐懷玉等熱門店可在上面訂。</li>
+        <li>網路：eSIM 或網卡出發前先買好、裝好。</li>
+      </ul>
+    </div></div>
+
+    <div class="info"><h3>行動電源 <span>POWER BANK</span></h3><div class="in">
+      <ul>
+        <li><b>航程中全程不能用</b>，也不能拿來充電：台灣 6 家國籍航空（含台灣虎航）都已禁止在機上使用行動電源。</li>
+        <li><b>不可託運</b>，一律放隨身行李，而且最好放在座位前方、看得到的地方，不要塞進上方行李櫃。</li>
+        <li>容量 100Wh 以下可以帶；100–160Wh 要航空公司同意；超過 160Wh 不能帶。</li>
+        <li>機身上要<b>看得到 Wh 標示</b>，只寫 mAh 或標示磨損的，可能會被沒收。</li>
+        <li>接頭用絕緣膠帶貼好，或每顆分開裝袋，避免短路。</li>
+        <li>登機前先把手機充飽。</li>
+      </ul>
+    </div></div>
+
+    <div class="info"><h3>在韓國要注意 <span>LOCAL TIPS</span></h3><div class="in">
+      <ul>
+        <li><b>網路沒有封鎖</b>：Google、LINE、IG、Claude、ChatGPT 都能正常用，不用 VPN（這點跟去中國不一樣）。</li>
+        <li><b>Google 地圖只能看、不能導航</b> → 用 Naver／Kakao Map。</li>
+        <li><b>12/25 是韓國國定假日</b>：城山一帶人很多，部分小店可能公休，聖誕晚餐要先訂位。</li>
+        <li><b>插座</b>：220V 雙圓孔，台灣的電器要帶轉接頭（手機、筆電充電器多半本身支援 220V，吹風機等要先看清楚標示）。</li>
+        <li><b>外帶規定</b>：韓國外帶的餐點不能在店內吃，要內用就點內用。</li>
+        <li><b>天氣</b>：12 月均溫約 4–10°C，海邊風很大；1100 高地可能積雪，下雪時 1100 道路可能封路或要裝雪鏈。出發前一週看 KMA 預報。</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">03</span><span class="en disp">PACKING</span><span class="zh">行李清單<span class="prog" id="p-pack"></span></span></h2>
+    <div id="packList"></div>
+    <button class="reset" type="button" id="resetBtn">清除這支手機上的打勾紀錄</button>
+    <p class="fine">打勾紀錄只存在你自己的手機裡，不會跟其他人同步。</p>
+  </section>
+</div>
+
+<!-- ========== STAY ========== -->
+<div class="view" id="v-stay">
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">01</span><span class="en disp">HOTEL LEO</span><span class="zh">住宿</span></h2>
+    <dl class="kv">
+      <dt>飯店</dt><dd>Hotel Leo（호텔 레오）</dd>
+      <dt>地址</dt><dd>제주시 삼무로 14（蓮洞新城區）</dd>
+      <dt>電話</dt><dd><a href="tel:+82647547000">+82 64-754-7000</a></dd>
+      <dt>日期</dt><dd>12/23–12/26，3 晚都住這裡</dd>
+      <dt>入住／退房</dt><dd>入住 14:00 起・退房 12:00 前</dd>
+      <dt>早餐</dt><dd>另付，成人約 ₩23,000</dd>
+      <dt>提早入住</dt><dd>當天看空房；12:00 前入住加收 ₩40,000。入住前可以先寄放行李。</dd>
+      <dt>周邊</dt><dd>到機場約 10 分鐘；走路可到樂天超市、Olive Young</dd>
+    </dl>
+    <div class="lk">
+      <a class="pri" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%20%EB%A0%88%EC%98%A4%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener">Naver 地圖</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Hotel%20Leo%20Jeju%20%EC%82%BC%EB%AC%B4%EB%A1%9C%2014" target="_blank" rel="noopener">Google 地圖</a>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 class="sec-h"><span class="no disp">02</span><span class="en disp">TRANSPORT</span><span class="zh">交通</span></h2>
+    <dl class="kv">
+      <dt>機場↔飯店</dt><dd>計程車約 10–15 分鐘。4 人加行李叫大型車（TaxiXL）或分兩台</dd>
+      <dt>12/24、12/25</dt><dd>私人包車 7 人座，Hotel Leo 上下車，<b>每天限 9 小時</b>，不用載行李。兩天共 NT$13,660（每人 NT$3,415）。超時費要先跟業者確認。</dd>
+      <dt>市區短程</dt><dd>計程車（Kakao T），4 人分攤比公車方便</dd>
+    </dl>
+  </section>
+</div>
+
+</main>
+
+<footer class="wrap">
+  <p>最後更新：<span id="upd">2026/12/06</span>。營業時間與活動日期以官方公告為準，出發前請再確認。<br>行程資料整理自凱翔的 Notion 行程頁。</p>
+</footer>
+
+<script>
+/* ======================================================
+   資料區：之後要改行程、決定事項，改這裡就好
+   ====================================================== */
+var DECISIONS = [
+ {id:'d1', day:1, at:'12/23（三）下午', status:'todo', q:'第一天下午：人文散步，還是看海景？',
+  ctx:'早上 06:30 的班機，大家幾乎沒睡。11:30 吃完熟成到黑豬肉，14:00 才能入住。這題在決定下午要走市區老街，還是去海邊。',
+  opts:[
+   {k:'A', t:'人文：牧官衙 → 塔洞美術館 → 海堤夕陽（目前排的）',
+    d:'14:00 先入住補眠，15:00 出門，全程在舊市區，走路就能串起來，晚上直接接東門市場。',
+    pros:['先睡一覺再出門，比較不會累垮','牧官衙門票才 ₩1,500；美術館沒興趣也可以只在外面拍紅色建築','17:30 左右在塔洞海堤看夕陽，走 10 分鐘就到東門市場'],
+    cons:['偏歷史和藝術，對古蹟沒興趣的人會覺得普通','冬天沒有夜間開放，牧官衙一定要白天去；美術館門票 ₩15,000 比較貴']},
+   {k:'B', t:'自然：龍頭岩 ＋ 梨湖木馬燈塔', cls:'b',
+    d:'吃完午餐 13:00 直接去海邊，15:30 回飯店入住休息，18:00 再出門去東門市場。',
+    pros:['都免費，可以看海、拍照，梨湖海邊的紅白木馬燈塔很上相','先玩再休息，晚上精神比較好'],
+    cons:['早班機一下飛機就得繼續跑，前段會比較累','龍頭岩跟木馬燈塔在機場兩側，要分開叫計程車，大概各 10–15 分鐘','行李得先寄放在飯店，等 15:30 回來才入住']}
+  ],
+  note:'兩個方案晚餐都一樣是東門市場。如果當天天氣很差（下雨或風很大），A 比較不受影響。', link:'#day1'},
+
+ {id:'d2', day:1, at:'12/23（三）晚餐', status:'todo', q:'第一天晚餐：在東門市場吃哪一家？',
+  ctx:'東門市場是濟州最大的傳統市場。冬天（11–4 月）的夜市 18:00 開到午夜，攤位在 8 號門一帶。這題在決定要邊走邊吃夜市，還是坐下來吃一家店。',
+  opts:[
+   {k:'A', t:'夜市邊走邊吃', d:'每人各點各的，分著吃。熱門選項：',
+    pros:['黑豬肉串（3 號門一帶）、炙燒龍蝦','거부기밥 鮑魚玉子燒飯糰（2 號門，11:00–21:00）','아방 닭강정 橘子口味炸雞丁（8 號門，15:00–23:00）','選擇多，什麼都能嚐一點，氣氛最熱鬧'],
+    cons:['大多站著吃，冬天晚上很冷','熱門攤位要排隊；吃完可能還是不太飽']},
+   {k:'B', t:'光明食堂 광명식당：濟州豬血腸湯飯', cls:'b', d:'在東門市場裡傳了三代的老店，賣濟州式的糯米血腸（순대）和湯飯。',
+    pros:['坐著吃熱湯，冬天很暖','便宜：湯飯約 ₩10,000、綜合血腸約 ₩16,000','營業 11:00–22:00，時間很好配合'],
+    cons:['內臟和血腸不是每個人都敢吃','人氣店，晚餐時段可能要等']},
+   {k:'C', t:'混搭：先光明食堂，再逛夜市', cls:'c', d:'四個人點 2 碗湯飯加一盤血腸墊胃，再去夜市挑 1–2 樣分著吃。',
+    pros:['又暖又能吃到夜市','不敢吃血腸的人可以多吃夜市'],
+    cons:['要控制份量，不然會吃太撐']}
+  ],
+  note:'想買 SOLBRE 海鹽麵包冰淇淋或雲花堂水果麻糬的話，這兩家 19:00 就關門，要在 18:00–19:00 之間先買。', link:'#day1'},
+
+ {id:'d3', day:2, at:'12/24（四）午餐', status:'todo', q:'第二天午餐：觀光的每日偶來市場，還是在地的五日市場？',
+  ctx:'中午在西歸浦。兩個市場離正房瀑布都很近，差在「觀光市場」還是「在地人買菜的市場」。',
+  opts:[
+   {k:'A', t:'西歸浦每日偶來市場 매일올레시장', d:'西歸浦最大的常設市場，有屋頂的拱廊街，每天開（冬季約 07:00–20:00）。',
+    pros:['有屋頂，下雨、颳風都不怕','200 多家店，小吃集中：오메기떡（濟州年糕）、빙떡（蘿蔔絲蕎麥捲）、漢拏峰汁','就在西歸浦市中心，離正房瀑布很近'],
+    cons:['觀光客非常多，價格偏觀光','有去過的朋友說太觀光，「完全買不下去」']},
+   {k:'B', t:'西歸浦鄉土五日市場 향토오일시장（目前排的）', cls:'b', d:'只在每月 4、9 結尾的日子開，12/24 剛好有開。是在地人採買的市場，08:00–21:00，可刷卡。',
+    pros:['比較像在地人的市場，價格實在','剛好碰到開市，難得','可以順便買當季橘子、漢拏峰'],
+    cons:['大多是露天攤位，冬天比較冷','小吃沒有偶來市場那麼集中，要自己找','從正房瀑布開車約 10 分鐘']}
+  ],
+  note:'備案：如果兩個都不想逛，可以改吃맛있는집（西歸浦中央路 110）。這是當地人吃的小巷餐館，每道菜都附飯，一人一份就很飽。', link:'#day2'},
+
+ {id:'d4', day:2, at:'12/24（四）平安夜晚餐', status:'todo', q:'第二天晚餐：漢拏樹木園夜市，還是直接回市區吃？',
+  ctx:'平安夜這天包車從聖誕博物館市集出發。可以順路先去樹木園夜市（約 40 分鐘），或直接回飯店附近吃。',
+  opts:[
+   {k:'A', t:'漢拏樹木園夜市 수목원길 야시장（目前排的）', d:'森林步道旁的露天夜市，18:00–22:00，有餐車、帳篷和座位，主要賣炸物和烤肉。',
+    pros:['森林裡的燈飾很有平安夜的感覺','從聖誕博物館過去是順路，不用繞路','吃完叫車回飯店只要約 10 分鐘'],
+    cons:['全部戶外，晚上很冷','<b>下雨就休市</b>，當天要看天氣','平安夜不好叫車，要提早用 Kakao T','包車終點要改成「제주시 은수길 69」，而且可能超時約 30 分鐘，超時費要先問業者']},
+   {k:'B', t:'直接回市區吃', cls:'b', d:'包車直接回 Hotel Leo，19:00 在蓮洞一帶吃晚餐。',
+    pros:['室內很暖，也可以先回房間休息','可以吃黑豬肉：飯店旁的 88돼지 可以預約'],
+    cons:['少了一點平安夜的氣氛','平安夜餐廳很難訂，要先訂位']}
+  ],
+  note:'如果選 A，當天早上看預報。會下雨的話，就打電話訂市區餐廳當備案。', link:'#day2'},
+
+ {id:'d5', day:3, at:'12/25（五）午餐', status:'todo', q:'第三天午餐：要不要吃貴貴的網紅店「被褐懷玉」？',
+  ctx:'中午在涉地可支附近。被褐懷玉（피갈회옥）是涉地可支旁的生魚片店，店名的意思是「外面穿粗布衣，裡面藏著美玉」。因為韓國藝人去過，在社群上爆紅。',
+  opts:[
+   {k:'A', t:'吃被褐懷玉 피갈회옥', d:'招牌套餐（2 人份）有鯖魚、銀帶魚、比目魚、真鯛、甲蝦生魚片，加海鮮拼盤、炸物和烤鯖魚，用藤編托盤一起端上桌。',
+    pros:['濟州最有名的就是鯖魚和白帶魚生魚片，這家能一次吃到','2 人份綜合約 ₩75,000；四人套餐估計約 NT$3,000（每人約 NT$750）','不吃生的人可以點午餐限定的辣炒豬肉','可以用 Catchtable 或 Naver 訂位'],
+    cons:['一餐的預算是平常的兩倍左右','12/25 是國定假日，又是網紅店，<b>一定要先訂位</b>','生魚片不是每個人都愛']},
+   {k:'B', t:'不吃，改吃城山一帶的平價餐館', cls:'b', d:'例如城山的맛나식당（맛나食堂）：只賣燉白帶魚、燉鯖魚和混合燉三種，2 人份起跳。',
+    pros:['熟食，大家都能吃','比較便宜'],
+    cons:['熱門店中午常排隊，假日更多人','體驗比較普通']}
+  ],
+  note:'要吃 A 的話，越早訂越好，建議這週內決定。', link:'#day3'},
+
+ {id:'d6', day:3, at:'12/25（五）聖誕節晚餐', status:'todo', q:'第三天晚餐：聖誕節要吃什麼？（還沒想）',
+  ctx:'17:00 包車回到飯店，19:30 在濟州市區吃。12/25 是國定假日又是聖誕節，熱門店幾乎都要訂位。以下是目前的候選：',
+  opts:[
+   {k:'A', t:'黑豬肉烤肉', d:'濟州的代表美食。',
+    pros:['88돼지：在飯店旁，肉質比較好，大多有代烤；16:00 開到凌晨，可預約','黑豬一條街：砧板豚（米其林必比登推薦）、豚香氣、Top 富平總店'],
+    cons:['88돼지 國定假日可能公休，要先打電話問','第一天午餐已經吃過黑豬肉（熟成到），可能會重複']},
+   {k:'B', t:'熱湯類', cls:'b', d:'',
+    pros:['宇進解酒湯 우진해장국（舊市區）：招牌是蕨菜辣牛肉湯，人氣很高，常排隊','三姓穴海鮮湯：在飯店附近，搭計程車約 5 分鐘'],
+    cons:['比較像日常的一餐，聖誕節的感覺比較少','營業時間出發前要再確認']},
+   {k:'C', t:'輕鬆版：韓式炸雞外帶回飯店', cls:'c', d:'飯店附近有 Chita（鮮奶油炸雞）、Monica 懷舊通雞、BHC（濟州限定「火山爆發雞」）。',
+    pros:['不用訂位，在房間吃最放鬆','連玩兩天包車很累的話，這個最省力'],
+    cons:['少了在外面吃聖誕大餐的儀式感']}
+  ],
+  note:'決定之後就要訂位。也可以從第一天的餐廳候選名單裡挑。', link:'#day3'}
+];
+
+/* 交通/類型標籤：flight 飛機、charter 包車、taxi 計程車、walk 步行、food 用餐、spot 景點、shop 購物、rest 休息、free 自由 */
+var TAGNAME = {flight:'飛機',charter:'包車',taxi:'計程車',walk:'步行',food:'用餐',spot:'景點',shop:'購物',rest:'休息',free:'自由逛'};
+
+var DAYS = [
+ {n:1, date:'12/23', dow:'三', title:'抵達・濟州市區散步', sub:'早班機抵達 → 熟成到黑豬肉 → 補眠 → 舊市區 → 東門市場夜市',
+  stops:[
+   {t:'09:20', name:'抵達濟州國際機場', ko:'제주국제공항', tags:['flight'], ll:[33.5104,126.4914], q:'제주국제공항',
+    intro:'通關、領行李。電子入境卡要事先填好，入境時出示護照就好。',
+    tips:['12/20 09:20 以後才能填電子入境卡','班機延誤的話，到 Catchtable 或熟成到的 App 把午餐改晚一點']},
+   {t:'10:30', name:'機場 → Hotel Leo', ko:'호텔 레오', tags:['taxi'], dur:'約 10 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'先把行李寄放在飯店。4 人加行李要叫大型車（TaxiXL），或分兩台。',
+    tips:['入住是 14:00 起；12:00 前入住加收 ₩40,000，當天看有沒有空房']},
+   {t:'11:30', name:'熟成到 黑豬肉午餐', ko:'숙성도', tags:['walk','food'], dur:'約 1 小時 15 分', ll:[33.4886,126.4877], q:'숙성도 연동', url:'https://maps.app.goo.gl/eAq1YXv6CgTKZVn28',
+    intro:'把濟州黑豬肉熟成後再烤，是濟州人氣很高的黑豬肉店，從飯店走路約 5 分鐘。✅ 已預約 12/23 11:30，4 人。',
+    tips:['招牌뼈등심（帶骨里肌）、뼈목살（帶骨梅花）是限量部位，先點','班機嚴重延誤的話改吃재벌식당 牛骨湯（只開到午餐，常中午前賣完）']},
+   {t:'12:45', name:'飯店附近自由逛', ko:'연동', tags:['walk','free'], dur:'約 1 小時', ll:[33.4878,126.4920], q:'연동 롯데마트 제주', free:true,
+    intro:'蓮洞是新城區，飯店走路可到樂天超市、Olive Young。也可以直接回飯店大廳休息。',
+    buy:['礦泉水、零食','Olive Young 面膜、護手霜（濟州限定包裝）']},
+   {t:'14:00', name:'Hotel Leo 入住・補眠', ko:'호텔 레오', tags:['rest'], dur:'約 1 小時', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'早班機補眠時間。'},
+   {t:'15:15', name:'濟州牧官衙', ko:'제주목 관아', tags:['taxi','spot'], dur:'約 45 分', ll:[33.5133,126.5222], q:'제주목 관아', dec:'d1',
+    intro:'朝鮮時代濟州的地方官署遺址，現在看到的是後來復原的官衙建築群，旁邊的觀德亭是濟州最古老的建築之一。從飯店搭計程車約 15 分鐘。',
+    tips:['09:00–18:00，售票到 17:30；成人 ₩1,500','冬天沒有夜間開放，一定要白天去','這段跟下面兩站是「人文」方案，還沒決定，見總覽第 1 題']},
+   {t:'16:10', name:'阿拉里奧塔洞美術館', ko:'아라리오뮤지엄 탑동시네마', tags:['walk','spot'], dur:'約 1 小時', ll:[33.5163,126.5262], q:'아라리오뮤지엄 탑동시네마',
+    intro:'舊電影院改建的當代藝術館，紅色外牆很好認。沒興趣的話在外面拍照就好，可以多休息 1 小時。',
+    tips:['10:00–19:00，最後入場 18:00，週一休館（12/23 週三有開）','成人 ₩15,000']},
+   {t:'17:10', name:'塔洞廣場・海堤看夕陽', ko:'탑동광장', tags:['walk','spot'], dur:'約 30 分', ll:[33.5178,126.5243], q:'탑동광장',
+    intro:'市區海邊的長堤。12 月日落約 17:30，天氣好的話可以看到夕陽沉進海裡。',
+    tips:['海邊風很大，要帶防風外套','陰天看不到夕陽，就直接去東門市場']},
+   {t:'18:00', name:'東門市場・夜市晚餐', ko:'동문재래시장', tags:['walk','food'], dur:'約 1.5 小時', ll:[33.5122,126.5276], q:'동문재래시장', url:'https://lordcat.net/archives/173268', dec:'d2',
+    intro:'濟州最大的傳統市場。冬季（11–4 月）的夜市 18:00 開到午夜，在 8 號門一帶。市場本身 08:00–21:00，生鮮、水果、伴手禮都有。',
+    buy:['濟州橘子、漢拏峰（可以宅配）','濟羅軒 오메기떡（濟州傳統年糕，08:30–20:00）','雲花堂 水果豆沙麻糬（2 號門，19:00 關，週日休）','SOLBRE 海鹽麵包冰淇淋（3 號門，19:00 關）','무로이제과점 瑪德蓮（8-1 號門）'],
+    tips:['要吃哪家還沒決定，見總覽第 2 題']},
+   {t:'19:30', name:'七星路購物街', ko:'칠성로쇼핑거리', tags:['walk','shop'], dur:'約 1 小時', ll:[33.5139,126.5244], q:'칠성로 쇼핑거리', url:'https://maps.app.goo.gl/hNbxqNCmSE3K4Kdq9',
+    intro:'就在東門市場旁邊，是濟州舊市區最熱鬧的有頂商店街，服飾、鞋子、美妝店很多。',
+    buy:['鞋子、衣服','Olive Young、Daiso']},
+   {t:'20:30', name:'回 Hotel Leo', ko:'호텔 레오', tags:['taxi'], dur:'約 15 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'還有力氣的話，可以改去阿拉洞看聖誕燈（計程車約 15 分鐘）。去年是 11/29 到隔年 1/3，今年的日期還沒公告。'}
+  ]},
+
+ {n:2, date:'12/24', dow:'四', title:'平安夜・1100 高地賞雪＋西南部', sub:'包車 9 小時：1100 高地 → 正房瀑布 → 市場午餐 → 採橘 → 山茶花 → 聖誕市集 → 夜市',
+  stops:[
+   {t:'08:30', name:'Hotel Leo 出發', ko:'호텔 레오', tags:['charter'], dur:'約 40 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'司機到飯店接，不用退房也不用搬行李。'},
+   {t:'09:10', name:'1100 高地濕地・賞雪', ko:'1100고지 습지', tags:['charter','spot'], dur:'約 50 分', ll:[33.3573,126.4622], q:'1100고지 휴게소', url:'https://www.jeju.com/blog/jeju-1100-highland-snow-guide',
+    intro:'1100 道路最高點旁的高山濕地，冬天常有雪景。霧凇要在零下低溫、又起霧時才會出現，越早去越容易看到，太陽出來就融化了。',
+    tips:['步道會結冰，帶冰爪（買便宜的就好）','下雪時 1100 道路可能封路或要裝雪鏈，當天早上請司機確認路況'],
+    buy:['休息站的熱飲、零食']},
+   {t:'10:40', name:'正房瀑布', ko:'정방폭포', tags:['charter','spot'], dur:'約 40 分', ll:[33.2447,126.5719], q:'정방폭포',
+    intro:'韓國少見直接落入海中的瀑布。要走一段階梯下到海邊的岩石上，才看得到瀑布全貌。',
+    tips:['階梯有點陡，穿好走的鞋']},
+   {t:'11:30', name:'西歸浦市場 逛＋午餐', ko:'서귀포향토오일시장', tags:['charter','food'], dur:'約 1 小時', ll:[33.2596,126.5735], q:'서귀포향토오일시장', dec:'d3',
+    intro:'目前排的是鄉土五日市場：每月 4、9 結尾的日子才開，12/24 剛好有開，08:00–21:00，可刷卡。要不要改去觀光的每日偶來市場，見總覽第 3 題。',
+    buy:['當季橘子、漢拏峰','市場小吃：糖餅、魚板、年糕']},
+   {t:'13:00', name:"Father's Garden 採橘子", ko:'파더스가든', tags:['charter','spot'], dur:'約 1 小時 15 分', ll:[33.2948,126.3628], q:'파더스가든', url:'https://www.yugacrew.com/crewletter/jeju-fathers-garden-tangerine-kids',
+    intro:'有橘子園和小動物農場的親子農場，冬天可以自己採橘子。跟山茶花之丘在同一條路上，不用繞路。',
+    tips:['09:00–18:00，17:00 停止入場','₩25,000／人（入場＋動物農場＋採橘）','備案：司機有熟的果園也可以交給他'],
+    buy:['自己採的橘子（入場費已含）','橘子汁、橘子點心']},
+   {t:'14:20', name:'山茶花之丘', ko:'카멜리아힐', tags:['charter','spot'], dur:'約 1 小時 15 分', ll:[33.2898,126.3701], q:'카멜리아힐', url:'https://tinachiang0824.pixnet.net/blog/posts/9577984386',
+    intro:'濟州代表性的山茶花園，有超過 500 個品種，冬天盛開（11 月到隔年 4 月）。小徑很多，很適合拍人在花叢中的照片。',
+    tips:['冬季約 17:00 閉園，閉園前 1 小時停止入場','O’sulloc 綠茶博物館在附近、免費入場，想去的話要跟正房瀑布或採橘二選一'],
+    buy:['山茶花造型小物、明信片']},
+   {t:'15:45', name:'聖誕博物館市集', ko:'바이나흐튼 크리스마스 박물관', tags:['charter','spot'], dur:'約 1 小時 30 分', ll:[33.3168,126.3313], q:'바이나흐튼 크리스마스박물관', url:'https://www.threads.com/@christmas_museum',
+    intro:'德式聖誕博物館，冬天有戶外聖誕市集。17:30 點燈，可以多待一下等點燈。',
+    tips:['博物館 ₩1,000／人（附 ₩1,000 抵用券），戶外市集免費，手作體驗另外收費','市集平日 16:00–20:00，12/16 起可能改成 14:00–18:00，出發前看官方 Threads','多待等點燈的話，包車會超時約 30 分鐘'],
+    buy:['熱紅酒','手作聖誕吊飾、木製小物']},
+   {t:'17:20', name:'→ 漢拏樹木園夜市', ko:'수목원길 야시장', tags:['charter'], dur:'約 40 分', ll:[33.4706,126.4926], q:'수목원길 야시장',
+    intro:'走平和路回濟州市，順路不繞。包車終點要先跟業者說好改成「제주시 은수길 69」，不回飯店。下雨就直接回 Hotel Leo。'},
+   {t:'18:00', name:'漢拏樹木園夜市・平安夜晚餐', ko:'수목원길 야시장', tags:['food'], dur:'約 1.5 小時', ll:[33.4706,126.4926], q:'수목원길 야시장', url:'https://dailycheska.com/travel/jeju-sumokwon-night-market/', dec:'d4',
+    intro:'森林步道旁的露天夜市，有餐車、帳篷和座位，賣的以炸物、烤肉為主，重點是森林燈飾的氣氛。9–5 月 18:00–22:00，全年無休，<b>下雨休市</b>。',
+    tips:['戶外很冷，要穿暖','要不要去還沒決定，見總覽第 4 題'],
+    buy:['橘子汁','韓式飯捲']},
+   {t:'19:30', name:'計程車回 Hotel Leo', ko:'호텔 레오', tags:['taxi'], dur:'約 10 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'平安夜可能比較難叫車，提早開 Kakao T。想看聖誕燈的話，可以改去阿拉洞（計程車約 15 分鐘）。'}
+  ]},
+
+ {n:3, date:'12/25', dow:'五', title:'聖誕節・東部海岸', sub:'包車 9 小時：城山日出峰 → 涉地可支 → 海女表演 → 海景咖啡 → 咸德',
+  stops:[
+   {t:'08:00', name:'Hotel Leo 出發', ko:'호텔 레오', tags:['charter'], dur:'約 1 小時', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'司機到飯店接。12/25 是韓國國定假日，城山一帶人很多，早點出發。'},
+   {t:'09:00', name:'城山日出峰', ko:'성산일출봉', tags:['charter','spot'], dur:'約 1.5 小時', ll:[33.4581,126.9425], q:'성산일출봉', url:'https://www.trvlogue.com/zh-Hant/jeju-seongsan-ilchulbong-guide',
+    intro:'海底火山噴發形成的火山口，是聯合國教科文組織世界自然遺產。登頂可以看到碗狀的火山口和整片海。',
+    tips:['11–12 月 06:00–18:00，17:00 最後入場','登頂單程約 20–30 分鐘；也可以只走到半山腰拍照','牛島備案：當天早上看風浪。風浪小的話，10:30 搭船去牛島（帶護照，成人來回約 ₩11,000），拿掉海女表演和咸德'],
+    buy:['漢拏峰汁、橘子冰淇淋']},
+   {t:'10:40', name:'廣峙其海邊', ko:'광치기해변', tags:['charter','spot'], dur:'約 20 分', ll:[33.4520,126.9204], q:'광치기해변',
+    intro:'退潮時會露出長滿青苔的火山岩。12 月有油菜花，可以把油菜花和日出峰拍在一起。',
+    tips:['油菜花田拍照約 ₩1,000／人']},
+   {t:'11:10', name:'涉地可支', ko:'섭지코지', tags:['charter','spot'], dur:'約 1 小時', ll:[33.4243,126.9308], q:'섭지코지',
+    intro:'伸進海裡的岬角，有草原步道、白色燈塔和海蝕岩，是好幾部韓劇的取景地。沿著步道走一圈，可以從側面看到城山日出峰。',
+    tips:['海邊風很大，帽子容易被吹走']},
+   {t:'12:00', name:'午餐：被褐懷玉', ko:'피갈회옥', tags:['charter','food'], dur:'約 1 小時', ll:[33.4370,126.9175], q:'피갈회옥', url:'https://maps.app.goo.gl/342Cw5KEsJqtW1ud7', dec:'d5',
+    intro:'涉地可支附近的生魚片店，招牌是鯖魚、白帶魚、甲蝦生魚片拼盤，午餐另有辣炒豬肉。要不要吃還沒決定（比較貴），見總覽第 5 題。',
+    tips:['要吃的話一定要先訂位（Catchtable／Naver）']},
+   {t:'13:45', name:'城山日出峰下・海女表演', ko:'성산일출봉 해녀물질공연', tags:['charter','spot'], dur:'約 30 分', ll:[33.4600,126.9404], q:'성산일출봉 해녀공연',
+    intro:'濟州海女是不用氧氣瓶、徒手潛水採海產的女性，也是聯合國教科文組織的無形文化遺產。表演會唱海女歌、示範下海。',
+    tips:['14:00 開始，免費','天氣不好可能取消']},
+   {t:'14:20', name:'Orrrn 海景咖啡廳', ko:'오른', tags:['charter','food'], dur:'約 50 分', ll:[33.4545,126.9235], q:'오른 성산',
+    intro:'在城山日出峰旁邊的建築咖啡廳，窗外就是日出峰和海。從海女表演開車過去約 5 分鐘。',
+    tips:['約 11:00–19:00，每月第 2、4 個週三公休（12/25 週五有開）','另一個選擇是月汀里：白沙灘＋咖啡街，雲朵餅乾 Mongle 很有名（二選一）'],
+    buy:['招牌 Orrrn Latte（花生奶油拿鐵）','可頌類甜點']},
+   {t:'15:50', name:'咸德海灘・聖誕樹', ko:'함덕해수욕장', tags:['charter','spot'], dur:'約 40 分', ll:[33.5432,126.6694], q:'함덕해수욕장',
+    intro:'翡翠色海水和白沙灘，旁邊有犀牛峰步道。冬天海邊會擺聖誕樹（2025 年是 12/13–12/25，今年待 VisitJeju 公告，12/25 可能剛好是最後一天）。',
+    buy:['Audrant Bakery 大蒜麵包']},
+   {t:'16:30', name:'咸德 → Hotel Leo', ko:'호텔 레오', tags:['charter'], dur:'約 30 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'17:00 回到飯店，包車剛好 9 小時。'},
+   {t:'19:30', name:'聖誕節晚餐（待決定）', ko:'제주시', tags:['food','free'], ll:[33.5040,126.5200], q:'제주시 흑돼지거리', free:true, dec:'d6',
+    intro:'還沒決定吃什麼，候選見總覽第 6 題。12/25 是國定假日，決定後要訂位。'}
+  ]},
+
+ {n:4, date:'12/26', dow:'六', title:'市區購物・返台', sub:'午班 2 人先走；晚班 2 人逛七星路、免稅店、補買伴手禮',
+  stops:[
+   {t:'08:45', name:'午班 2 人 → 機場', ko:'제주국제공항', tags:['taxi','flight'], dur:'約 10–15 分', ll:[33.5104,126.4914], q:'제주국제공항',
+    intro:'09:10 前報到，11:12 起飛，12:35 抵達台灣。',
+    tips:['行動電源放隨身行李，機上不能用']},
+   {t:'10:30', name:'Hotel Leo 退房', ko:'호텔 레오', tags:['rest'], ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'晚班 2 人退房，把行李寄放在飯店。'},
+   {t:'10:45', name:'재벌식당 牛骨湯早午餐', ko:'재벌식당', tags:['taxi','food'], dur:'約 45 分', ll:[33.4874,126.4862], q:'재벌식당 제주 도령로',
+    intro:'只賣一種곰탕（牛骨湯）的老店，湯頭清甜。地址：제주시 도령로7길 20，從飯店搭計程車約 5–10 分鐘。',
+    tips:['08:00–14:00，常常中午前就賣完']},
+   {t:'11:45', name:'七星路・中央地下商街', ko:'중앙지하상가', tags:['taxi','shop','free'], dur:'約 1.5 小時', ll:[33.5125,126.5248], q:'제주 중앙지하상가', free:true,
+    intro:'舊市區的購物區，地下商街裡有很多平價服飾、飾品店。',
+    tips:['如果前兩天都沒看到雪，可以改去 1100 高地（計程車單程約 40 分鐘），下午再回市區'],
+    buy:['鞋子（七星路）','Daiso 生活小物']},
+   {t:'13:30', name:'點心・簡單午餐', ko:'제주시', tags:['food','free'], ll:[33.5110,126.5230], q:'제주 전복죽', free:true,
+    intro:'早午餐吃得晚，簡單吃就好：海鮮拉麵、鮑魚粥。'},
+   {t:'15:00', name:'蓮洞免稅店・咖啡廳', ko:'연동 면세점', tags:['taxi','shop','free'], ll:[33.4885,126.4905], q:'제주 연동 면세점', free:true,
+    intro:'市區免稅店買的東西要到機場提貨，記得帶護照和機票。',
+    buy:['化妝品、保養品','韓國品牌包包']},
+   {t:'18:00', name:'晚餐・補買伴手禮', ko:'하나로마트', tags:['shop','food'], ll:[33.4880,126.4950], q:'제주 하나로마트',
+    intro:'農協超市（하나로마트）在地農產品多、價格實在；飯店走路可到的樂天超市也可以。',
+    buy:['橘子巧克力','柑橘果醬、漢拏峰果汁','韓國海苔、泡麵']},
+   {t:'19:45', name:'取行李 → 機場', ko:'제주국제공항', tags:['taxi','flight'], dur:'約 10–15 分', ll:[33.5104,126.4914], q:'제주국제공항',
+    intro:'晚班 2 人：20:15 前報到，22:15 起飛，23:45 抵達台灣。'}
+  ]}
+];
+
+var TODOS = [
+ {id:'t1', txt:'訂機票', sub:'去程 12/23 06:30；回程 2 人 11:12、2 人 22:15', done:true},
+ {id:'t2', txt:'訂住宿：Hotel Leo 3 晚', done:true},
+ {id:'t3', txt:'訂 12/24、12/25 包車', sub:'7 人座，Hotel Leo 上下車，每天限 9 小時', done:true},
+ {id:'t4', txt:'決定首頁 6 題待決定事項'},
+ {id:'t5', txt:'包車：12/24 終點改「제주시 은수길 69」，確認超時 30 分鐘的費用'},
+ {id:'t6', txt:'訂 12/25 午餐（如果決定吃被褐懷玉）'},
+ {id:'t7', txt:'訂 12/25 聖誕節晚餐'},
+ {id:'t8', txt:'看聖誕博物館 Threads，確認市集時間'},
+ {id:'t9', txt:'查 VisitJeju：咸德聖誕樹、阿拉洞聖誕燈的日期'},
+ {id:'t10', txt:'出發前一週看 KMA 預報、1100 道路管制'},
+ {id:'t11', txt:'12/20 09:20 以後填電子入境卡', sub:'每個人都要填'},
+ {id:'t12', txt:'裝 Naver Map／Kakao Map、Kakao T、Papago'},
+ {id:'t13', txt:'買 eSIM／網卡'},
+ {id:'t14', txt:'準備冰爪、防水鞋'}
+];
+
+var PACKING = [
+ {h:'證件・錢', items:['護照（效期 6 個月以上）','電子入境卡截圖','機票／訂房確認信截圖','信用卡（2 張不同卡組）','韓元現金（市場、小攤用）']},
+ {h:'電子產品', items:['手機＋充電線','行動電源（100Wh 以下、有 Wh 標示、隨身帶）','轉接頭（雙圓孔）','eSIM／網卡','耳機']},
+ {h:'禦寒（12 月 4–10°C、海邊風大）', items:['防風防水外套','保暖內層／發熱衣','毛帽、圍巾、手套','暖暖包','防水好走的鞋','冰爪（1100 高地）','厚襪子']},
+ {h:'日用品', items:['常備藥（腸胃、感冒、止痛）','保濕乳液、護唇膏（很乾）','面紙、濕紙巾','摺疊傘','購物袋（超市要付費買袋子）','換洗衣物 4 天份']}
+];
+
+/* ======================================================
+   以下是程式，一般不用改
+   ====================================================== */
+var LS = (function(){ try{ var k='__t'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return localStorage; }catch(e){ return null; } })();
+function lsGet(k,d){ if(!LS) return d; try{ var v=LS.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ if(!LS) return; try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function $(id){ return document.getElementById(id); }
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- D-day ---- */
+(function(){
+  var start = Date.UTC(2026,11,23) - 8*3600e3; // 12/23 00:00 台灣時間
+  var now = Date.now(), d = Math.ceil((start-now)/86400e3);
+  var el=$('dday');
+  if(d>0) el.textContent='D-'+d+' · 出發倒數';
+  else if(now < start+4*86400e3) el.textContent='旅行中 · DAY '+(Math.floor((now-start)/86400e3)+1);
+  else el.textContent='旅行結束 · 謝謝大家';
+})();
+
+/* ---- decisions ---- */
+function renderDecisions(){
+  var todo=0, h='';
+  DECISIONS.forEach(function(d,i){
+    if(d.status!=='done') todo++;
+    var chip = d.status==='done' ? '<span class="chip done">已決定</span>' : '<span class="chip todo">待決定</span>';
+    h+='<details class="dec" id="'+d.id+'"><summary><span class="num disp">'+(i+1)+'</span><span><span class="when">'+esc(d.at)+'</span><span class="q">'+esc(d.q)+'</span></span>'+chip+'</summary><div class="body">';
+    if(d.status==='done' && d.result) h+='<p class="ctx"><b>結果：'+esc(d.result)+'</b></p>';
+    h+='<p class="ctx">'+d.ctx+'</p>';
+    d.opts.forEach(function(o){
+      h+='<div class="opt '+(o.cls||'')+'"><h4>'+esc(o.k)+'｜'+esc(o.t)+'</h4>'+(o.d?'<p>'+o.d+'</p>':'');
+      if(o.pros&&o.pros.length){ h+='<ul>'+o.pros.map(function(x){return '<li><span class="pc">＋</span> '+x+'</li>';}).join('')+'</ul>'; }
+      if(o.cons&&o.cons.length){ h+='<ul>'+o.cons.map(function(x){return '<li><span class="pc">－</span> '+x+'</li>';}).join('')+'</ul>'; }
+      h+='</div>';
+    });
+    if(d.note) h+='<p class="note">'+d.note+'</p>';
+    h+='<a class="go" href="'+d.link+'">看當天行程 →</a></div></details>';
+  });
+  $('decList').innerHTML=h;
+  $('decCount').textContent = todo? '（還有 '+todo+' 題）' : '（全部決定了）';
+}
+
+/* ---- overview ---- */
+function renderOverview(){
+  $('ovList').innerHTML = DAYS.map(function(d){
+    var n = d.stops.filter(function(s){return s.dec;}).length;
+    return '<a href="#day'+d.n+'"><span class="d disp">'+d.date.split('/')[1]+'<small>'+d.date+'（'+d.dow+'）</small></span><span><span class="h">DAY '+d.n+'｜'+esc(d.title)+'</span><br><span class="s">'+esc(d.sub)+'</span></span><span class="arrow" aria-hidden="true">→</span></a>';
+  }).join('');
+}
+
+/* ---- map ---- */
+var COAST=[[126.163,33.296],[126.18,33.33],[126.21,33.37],[126.24,33.40],[126.27,33.43],[126.31,33.46],[126.36,33.48],[126.42,33.50],[126.47,33.512],[126.52,33.52],[126.58,33.53],[126.63,33.54],[126.67,33.551],[126.72,33.555],[126.79,33.558],[126.83,33.535],[126.88,33.515],[126.915,33.49],[126.935,33.476],[126.952,33.463],[126.948,33.448],[126.932,33.44],[126.94,33.423],[126.922,33.413],[126.895,33.40],[126.86,33.35],[126.83,33.31],[126.78,33.29],[126.72,33.27],[126.64,33.25],[126.57,33.238],[126.50,33.235],[126.42,33.24],[126.36,33.225],[126.30,33.205],[126.25,33.215],[126.20,33.245],[126.163,33.296]];
+function px(ll){ return [ (ll[1]-126.14)*1000, (33.57-ll[0])*1194 ]; }
+function buildMap(day){
+  var svg=$('map');
+  var coast=COAST.map(function(p){var q=px([p[1],p[0]]);return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ');
+  var udo=px([33.503,126.953]), hal=px([33.3617,126.5292]);
+  var pts=day.stops.filter(function(s){return s.ll;});
+  var route=pts.map(function(s){var q=px(s.ll);return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ');
+  var h='';
+  h+='<rect x="0" y="0" width="840" height="454" fill="#DDEBF1"/>';
+  h+='<polygon points="'+coast+'" fill="#F3EBD9" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>';
+  h+='<ellipse cx="'+udo[0]+'" cy="'+udo[1]+'" rx="14" ry="10" fill="#F3EBD9" stroke="#141210" stroke-width="2.5"/>';
+  h+='<path d="M'+(hal[0]-46)+' '+(hal[1]+22)+' L'+hal[0]+' '+(hal[1]-20)+' L'+(hal[0]+46)+' '+(hal[1]+22)+'Z" fill="#B9D3A8" stroke="#141210" stroke-width="2"/>';
+  h+='<path d="M'+(hal[0]-14)+' '+(hal[1]-7)+' L'+hal[0]+' '+(hal[1]-20)+' L'+(hal[0]+14)+' '+(hal[1]-7)+'Z" fill="#fff"/>';
+  h+='<text x="'+hal[0]+'" y="'+(hal[1]+44)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#5E574F" font-family="Noto Sans TC">漢拏山</text>';
+  var lab=[['濟州市',[33.535,126.53]],['西歸浦',[33.222,126.57]],['城山',[33.49,126.90]],['中文',[33.226,126.42]]];
+  lab.forEach(function(l){var q=px(l[1]);h+='<text x="'+q[0]+'" y="'+q[1]+'" text-anchor="middle" font-size="20" fill="#5E574F" font-family="Noto Sans TC">'+l[0]+'</text>';});
+  h+='<polyline points="'+route+'" fill="none" stroke="#141210" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>';
+  pts.forEach(function(s,i){var q=px(s.ll);h+='<circle class="mdot" data-i="'+day.stops.indexOf(s)+'" cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" r="9" fill="#fff" stroke="#141210" stroke-width="3"/>';});
+  var f=pts[0]?px(pts[0].ll):[0,0];
+  h+='<g id="pin" class="pin" style="transform:translate('+f[0].toFixed(0)+'px,'+f[1].toFixed(0)+'px)"><circle r="24" fill="#FF8A1E" opacity=".28"/><circle r="14" fill="#FF8A1E" stroke="#141210" stroke-width="3.5"/><path d="M0 -14 q5 -10 15 -9 q-4 9 -15 9z" fill="#3F8A4A" stroke="#141210" stroke-width="2"/></g>';
+  svg.innerHTML=h;
+}
+var curDay=null, curStop=-1;
+function setActive(i){
+  if(!curDay || i===curStop) return;
+  var s=curDay.stops[i]; if(!s) return;
+  curStop=i;
+  document.querySelectorAll('.stop').forEach(function(el){ el.classList.toggle('now', +el.dataset.i===i); });
+  if(s.ll){
+    var q=px(s.ll), pin=$('pin');
+    if(pin) pin.style.transform='translate('+q[0].toFixed(0)+'px,'+q[1].toFixed(0)+'px)';
+    document.querySelectorAll('.mdot').forEach(function(c){ var k=+c.dataset.i; c.setAttribute('fill', k<=i ? '#FFB054' : '#fff'); });
+  }
+  $('mapNow').textContent='現在 '+s.t+'　'+s.name.replace(/<[^>]+>/g,'');
+}
+
+/* ---- timeline ---- */
+function mapLinks(s){
+  var q=encodeURIComponent(s.q||s.ko||s.name);
+  var h='<div class="lk">';
+  h+='<a class="pri" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">Naver 地圖</a>';
+  h+='<a href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Google 地圖</a>';
+  if(s.url) h+='<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+(/maps\.app\.goo\.gl/.test(s.url)?'店家定位':'介紹文章')+'</a>';
+  if(s.dec) h+='<a class="dl" href="#'+s.dec+'" data-dec="'+s.dec+'">待決定：看選項</a>';
+  return h+'</div>';
+}
+function stopHTML(s,i,custom){
+  var tags=(s.tags||[]).map(function(t){return '<span class="tag t-'+t+'">'+TAGNAME[t]+'</span>';}).join('');
+  if(s.dec) tags+='<span class="tag t-dec">待決定</span>';
+  if(s.dur) tags+='<span class="tag t-dur">'+esc(s.dur)+'</span>';
+  var h='<div class="stop'+(custom?' custom':'')+'" data-i="'+i+'" id="s'+i+'">';
+  h+='<button class="srow" type="button" aria-expanded="false" aria-controls="sd'+i+'"><span class="tm">'+esc(s.t)+'</span><span><span class="nm">'+(custom?esc(s.name):s.name)+(s.ko&&!custom?'<span class="ko">'+esc(s.ko)+'</span>':'')+'</span><span class="tags">'+tags+'</span></span><span class="plus" aria-hidden="true">＋</span></button>';
+  h+='<div class="sdet" id="sd'+i+'">';
+  if(s.intro) h+='<p>'+(custom?esc(s.intro):s.intro)+'</p>';
+  if(s.tips&&s.tips.length) h+='<ul class="tips">'+s.tips.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  if(s.buy&&s.buy.length) h+='<div class="buy"><b>BUY LIST 購物推薦</b><ul>'+s.buy.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+  h+=mapLinks(s);
+  if(custom) h+='<button class="delbtn" type="button" data-del="'+s.cid+'">刪除這個行程</button>';
+  h+='</div></div>';
+  return h;
+}
+function customKey(n){ return 'jeju-custom-day'+n; }
+function renderDay(n, keepScroll){
+  var d=DAYS[n-1]; if(!d) d=DAYS[0];
+  curDay={n:d.n, stops:[]}; curStop=-1;
+  var custom=lsGet(customKey(d.n),[]).map(function(c){ return {t:c.t,name:c.name,intro:c.note,q:c.place||c.name,ko:c.place,tags:['free'],cid:c.id,custom:true}; });
+  var all=d.stops.concat(custom).sort(function(a,b){ return a.t<b.t?-1:a.t>b.t?1:0; });
+  curDay.stops=all;
+  // tabs
+  $('dtabs').innerHTML=DAYS.map(function(x){ return '<button role="tab" type="button" aria-selected="'+(x.n===d.n)+'" data-day="'+x.n+'">'+x.date.split('/')[1]+'<small>'+x.date+'（'+x.dow+'）</small></button>'; }).join('');
+  $('dTitle').textContent='DAY '+d.n+'｜'+d.title;
+  $('dSub').textContent=d.sub;
+  buildMap(curDay);
+  var h='';
+  all.forEach(function(s,i){ h+=stopHTML(s,i,!!s.custom); });
+  h+='<button class="addbtn" type="button" id="addOpen">＋ 新增自由行程</button>';
+  h+='<form class="addform" id="addForm"><label for="fT">時間</label><input id="fT" type="time" required value="14:00"><label for="fN">要做什麼</label><input id="fN" type="text" required maxlength="40" placeholder="例：咖啡廳、逛 Daiso"><label for="fP">地點（韓文或英文店名，會用來開地圖）</label><input id="fP" type="text" maxlength="60" placeholder="例：제주 스타벅스"><label for="fNote">備註</label><textarea id="fNote" rows="2" maxlength="200"></textarea><div class="row"><button type="button" id="addCancel">取消</button><button type="submit" class="ok">加入行程</button></div></form>';
+  h+='<p class="fine">自己新增的行程只會存在這支手機上，其他人看不到。想讓大家都看到，請跟凱翔說，會更新到網站上。</p>';
+  var tl=$('tl'); tl.innerHTML=h;
+  if(!reduce){ tl.classList.remove('bounce'); void tl.offsetWidth; tl.classList.add('bounce'); }
+  setActive(0);
+  if(!keepScroll) window.scrollTo(0,0);
+}
+function onScroll(){
+  if(!curDay || !$('v-day').classList.contains('on')) return;
+  var mb=document.querySelector('.mapbox').getBoundingClientRect().bottom;
+  var line=mb+60, best=0;
+  document.querySelectorAll('.stop').forEach(function(el){ if(el.getBoundingClientRect().top<=line) best=+el.dataset.i; });
+  setActive(best);
+}
+var ticking=false;
+window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; onScroll(); }); } },{passive:true});
+
+document.addEventListener('click',function(e){
+  var row=e.target.closest('.srow');
+  if(row){ var st=row.parentNode, open=!st.classList.contains('open'); st.classList.toggle('open',open); row.setAttribute('aria-expanded',open); setActive(+st.dataset.i); return; }
+  var tab=e.target.closest('#dtabs button');
+  if(tab){ location.hash='#day'+tab.dataset.day; return; }
+  if(e.target.id==='addOpen'){ $('addForm').classList.add('on'); e.target.style.display='none'; $('fN').focus(); return; }
+  if(e.target.id==='addCancel'){ $('addForm').classList.remove('on'); $('addOpen').style.display=''; return; }
+  var del=e.target.getAttribute && e.target.getAttribute('data-del');
+  if(del){ var k=customKey(curDay.n); lsSet(k, lsGet(k,[]).filter(function(c){return c.id!==del;})); renderDay(curDay.n,true); return; }
+  var dl=e.target.getAttribute && e.target.getAttribute('data-dec');
+  if(dl){ e.preventDefault(); show('home'); var el=$(dl); if(el){ el.open=true; el.scrollIntoView({behavior:reduce?'auto':'smooth'}); } history.replaceState(null,'','#'+dl); }
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='addForm') return;
+  e.preventDefault();
+  var k=customKey(curDay.n), list=lsGet(k,[]);
+  var name=$('fN').value.trim(); if(!name) return;
+  list.push({id:'c'+Date.now(), t:$('fT').value||'12:00', name:name, place:$('fP').value.trim(), note:$('fNote').value.trim()});
+  lsSet(k,list); renderDay(curDay.n,true);
+});
+
+/* ---- checklists ---- */
+function chkHTML(key, items){
+  var st=lsGet(key,{});
+  return items.map(function(it){
+    var id=it.id, on = (id in st) ? st[id] : !!it.done;
+    return '<li><label><input type="checkbox" data-key="'+key+'" data-id="'+id+'"'+(on?' checked':'')+'><span class="txt">'+esc(it.txt)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span></label></li>';
+  }).join('');
+}
+function renderLists(){
+  $('todoList').innerHTML=chkHTML('jeju-todo',TODOS);
+  var h=''; PACKING.forEach(function(g,gi){
+    var items=g.items.map(function(t,ii){ return {id:'p'+gi+'_'+ii, txt:t}; });
+    h+='<h3 class="subh">'+esc(g.h)+'</h3><ul class="chk">'+chkHTML('jeju-pack',items)+'</ul>';
+  });
+  $('packList').innerHTML=h; updProg();
+}
+function updProg(){
+  [['todoList','p-todo'],['packList','p-pack']].forEach(function(p){
+    var all=$(p[0]).querySelectorAll('input'), n=0; all.forEach(function(i){ if(i.checked) n++; });
+    $(p[1]).textContent=' '+n+'/'+all.length;
+  });
+}
+document.addEventListener('change',function(e){
+  var t=e.target; if(!t.dataset || !t.dataset.key) return;
+  var st=lsGet(t.dataset.key,{}); st[t.dataset.id]=t.checked; lsSet(t.dataset.key,st); updProg();
+});
+$('resetBtn').addEventListener('click',function(){ lsSet('jeju-todo',{}); lsSet('jeju-pack',{}); renderLists(); });
+
+/* ---- router ---- */
+function show(v){
+  ['home','day','lists','stay'].forEach(function(k){ $('v-'+k).classList.toggle('on',k===v); });
+  document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+}
+function route(){
+  var h=(location.hash||'#home').slice(1);
+  var m=h.match(/^day(\d)$/);
+  if(m){ show('day'); renderDay(+m[1]); return; }
+  if(h==='lists'||h==='stay'){ show(h); window.scrollTo(0,0); return; }
+  show('home');
+  var el=h && h!=='home' && $(h);
+  if(el){ if(el.tagName==='DETAILS') el.open=true; setTimeout(function(){ el.scrollIntoView(); },0); } else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+renderDecisions(); renderOverview(); renderLists(); route();
+</script>
+</body>
+</html>

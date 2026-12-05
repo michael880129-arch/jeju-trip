@@ -1,0 +1,14 @@
+{
+  "name": "濟州聖誕四人行",
+  "short_name": "濟州聖誕",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFBF4",
+  "theme_color": "#FF8A1E",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
