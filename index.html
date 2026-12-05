@@ -112,8 +112,11 @@ section.blk{padding:26px 18px 0}
 .dhead .ttl{font-weight:900;font-size:17px;margin:0}
 .dhead .sub{font-size:13px;color:var(--mute);margin:2px 0 0}
 .mapbox{position:sticky;top:var(--nav);z-index:20;background:var(--paper);border-bottom:2px solid var(--line);margin-top:12px;padding:6px 10px 6px}
-.mapbox svg{display:block;width:100%;height:auto;max-height:150px}
-.mapnow{position:absolute;left:12px;bottom:8px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;padding:2px 8px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapbox svg{display:block;width:100%;height:auto;max-height:220px}
+.mapbox svg .ml{font-family:'Noto Sans TC',sans-serif;paint-order:stroke;stroke:#FFFBF4;stroke-width:7px;stroke-linejoin:round}
+.mapmode{flex:none;background:#fff;border:1.5px solid var(--line);font-size:11.5px;font-weight:700;padding:1px 8px}
+.mapstrip{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.mapnow{background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;padding:2px 8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pin{transition:transform .7s cubic-bezier(.34,1.4,.64,1)}
 .tl{padding:6px 18px 0}
 .bounce{animation:bounce .55s cubic-bezier(.34,1.56,.64,1)}
@@ -293,7 +296,7 @@ footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
   <div class="dhead"><p class="ttl" id="dTitle"></p><p class="sub" id="dSub"></p></div>
   <div class="mapbox">
     <svg id="map" viewBox="0 0 840 454" role="img" aria-label="濟州島地圖，標示目前行程位置"></svg>
-    <span class="mapnow" id="mapNow"></span>
+    <div class="mapstrip"><span class="mapnow" id="mapNow"></span><span class="mapmode" id="mapMode"></span></div>
   </div>
   <div class="tl" id="tl"></div>
 </div>
@@ -485,7 +488,7 @@ var DECISIONS = [
 var TAGNAME = {flight:'飛機',charter:'包車',taxi:'計程車',walk:'步行',food:'用餐',spot:'景點',shop:'購物',rest:'休息',free:'自由逛'};
 
 var DAYS = [
- {n:1, date:'12/23', dow:'三', title:'抵達・濟州市區散步', sub:'早班機抵達 → 熟成到黑豬肉 → 補眠 → 舊市區 → 東門市場夜市',
+ {n:1, map:'city', date:'12/23', dow:'三', title:'抵達・濟州市區散步', sub:'早班機抵達 → 熟成到黑豬肉 → 補眠 → 舊市區 → 東門市場夜市',
   stops:[
    {t:'09:20', name:'抵達濟州國際機場', ko:'제주국제공항', tags:['flight'], ll:[33.5104,126.4914], q:'제주국제공항',
     intro:'通關、領行李。電子入境卡要事先填好，入境時出示護照就好。',
@@ -590,7 +593,7 @@ var DAYS = [
     intro:'還沒決定吃什麼，候選見總覽第 6 題。12/25 是國定假日，決定後要訂位。'}
   ]},
 
- {n:4, date:'12/26', dow:'六', title:'市區購物・返台', sub:'午班 2 人先走；晚班 2 人逛七星路、免稅店、補買伴手禮',
+ {n:4, map:'city', date:'12/26', dow:'六', title:'市區購物・返台', sub:'午班 2 人先走；晚班 2 人逛七星路、免稅店、補買伴手禮',
   stops:[
    {t:'08:45', name:'午班 2 人 → 機場', ko:'제주국제공항', tags:['taxi','flight'], dur:'約 10–15 分', ll:[33.5104,126.4914], q:'제주국제공항',
     intro:'09:10 前報到，11:12 起飛，12:35 抵達台灣。',
@@ -691,29 +694,98 @@ function renderOverview(){
   }).join('');
 }
 
-/* ---- map ---- */
+/* ---- map ----
+   island：全島地圖；city：濟州市區放大地圖（第 1、4 天）
+   座標都是大概位置，不用很精確 */
 var COAST=[[126.163,33.296],[126.18,33.33],[126.21,33.37],[126.24,33.40],[126.27,33.43],[126.31,33.46],[126.36,33.48],[126.42,33.50],[126.47,33.512],[126.52,33.52],[126.58,33.53],[126.63,33.54],[126.67,33.551],[126.72,33.555],[126.79,33.558],[126.83,33.535],[126.88,33.515],[126.915,33.49],[126.935,33.476],[126.952,33.463],[126.948,33.448],[126.932,33.44],[126.94,33.423],[126.922,33.413],[126.895,33.40],[126.86,33.35],[126.83,33.31],[126.78,33.29],[126.72,33.27],[126.64,33.25],[126.57,33.238],[126.50,33.235],[126.42,33.24],[126.36,33.225],[126.30,33.205],[126.25,33.215],[126.20,33.245],[126.163,33.296]];
-function px(ll){ return [ (ll[1]-126.14)*1000, (33.57-ll[0])*1194 ]; }
+var PROJ={
+  island:{lng0:126.14, lat0:33.57, sx:1000, sy:1194, w:840, h:454},
+  city:{lng0:126.468, lat0:33.522, sx:10500, sy:12537, w:840, h:520}
+};
+var P=PROJ.island;
+function px(ll){ return [ (ll[1]-P.lng0)*P.sx, (P.lat0-ll[0])*P.sy ]; }
+function pts2(arr){ return arr.map(function(ll){var q=px(ll);return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' '); }
+function lbl(x,y,t,o){ o=o||{}; return '<text class="ml" x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||28)+'" font-weight="'+(o.b?900:700)+'" fill="'+(o.c||'#3B352F')+'">'+t+'</text>'; }
+function mark(ll,t,o){ o=o||{}; var q=px(ll); var dx=o.dx||0, dy=(o.dy===undefined?-16:o.dy);
+  return '<rect x="'+(q[0]-6).toFixed(0)+'" y="'+(q[1]-6).toFixed(0)+'" width="12" height="12" transform="rotate(45 '+q[0].toFixed(0)+' '+q[1].toFixed(0)+')" fill="#8A7F72"/>'+lbl(q[0]+dx,q[1]+dy,t,o); }
+
+function islandArt(){
+  var h='<rect width="840" height="454" fill="#D7E8F0"/>';
+  h+='<polygon points="'+pts2(COAST.map(function(p){return [p[1],p[0]];}))+'" fill="#F3EBD9" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>';
+  var udo=px([33.503,126.953]); h+='<ellipse cx="'+udo[0]+'" cy="'+udo[1]+'" rx="15" ry="11" fill="#F3EBD9" stroke="#141210" stroke-width="2.5"/>';
+  var hal=px([33.3617,126.5292]);
+  h+='<ellipse cx="'+hal[0]+'" cy="'+(hal[1]+18)+'" rx="120" ry="60" fill="#DCE8CC"/>';
+  h+='<path d="M'+(hal[0]-54)+' '+(hal[1]+26)+' L'+hal[0]+' '+(hal[1]-26)+' L'+(hal[0]+54)+' '+(hal[1]+26)+'Z" fill="#A9C995" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>';
+  h+='<path d="M'+(hal[0]-17)+' '+(hal[1]-10)+' L'+hal[0]+' '+(hal[1]-26)+' L'+(hal[0]+17)+' '+(hal[1]-10)+' L'+(hal[0]+6)+' '+(hal[1]-14)+' L'+(hal[0]-6)+' '+(hal[1]-9)+'Z" fill="#fff"/>';
+  h+=lbl(hal[0],hal[1]+58,'漢拏山',{s:30,b:1});
+  // 城市
+  var c=px([33.505,126.585]); h+=lbl(c[0],c[1],'濟州市',{s:32,b:1});
+  c=px([33.285,126.635]); h+=lbl(c[0],c[1],'西歸浦',{s:30,b:1});
+  // 地標
+  h+=mark([33.5104,126.4914],'機場',{a:'end',dx:-12,dy:-10});
+  h+=mark([33.465,126.33],'涯月',{dy:30});
+  h+=mark([33.394,126.24],'挾才',{a:'start',dx:14,dy:10});
+  h+=mark([33.2389,126.3115],'山房山',{dy:-14});
+  h+=mark([33.2485,126.412],'中文',{dy:-14});
+  h+=mark([33.357,126.462],'1100高地',{a:'end',dx:-12,dy:10});
+  h+=mark([33.543,126.669],'咸德',{dy:34});
+  h+=mark([33.556,126.796],'月汀里',{dy:34});
+  h+=mark([33.4581,126.9425],'城山',{a:'end',dx:-14,dy:-12});
+  h+=lbl(udo[0],udo[1]-20,'牛島',{s:26});
+  h+=mark([33.4243,126.9308],'涉地可支',{a:'end',dx:-14,dy:10});
+  h+=mark([33.3059,126.2894],'雪綠茶',{a:'end',dx:-12,dy:10});
+  return h;
+}
+
+function cityArt(){
+  var h='<rect width="840" height="520" fill="#D7E8F0"/>';
+  var coast=[[33.505,126.462],[33.509,126.472],[33.513,126.482],[33.5165,126.490],[33.5185,126.500],[33.5175,126.508],[33.5170,126.513],[33.5172,126.518],[33.5190,126.523],[33.5195,126.530],[33.5185,126.537],[33.5200,126.545],[33.5210,126.552]];
+  var land=coast.concat([[33.46,126.552],[33.46,126.462]]);
+  h+='<polygon points="'+pts2(land)+'" fill="#F3EBD9" stroke="none"/>';
+  h+='<polyline points="'+pts2(coast)+'" fill="none" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>';
+  h+=lbl(150,40,'～ 濟州海峽 ～',{s:26,c:'#4F7A90'});
+  // 區域
+  var n=px([33.4885,126.488]); h+='<ellipse cx="'+n[0]+'" cy="'+n[1]+'" rx="160" ry="66" fill="#FFE2BF" stroke="#C47A2C" stroke-width="2.5" stroke-dasharray="8 7"/>';
+  h+=lbl(n[0]-10,n[1]+56,'新城區（蓮洞）',{s:28,b:1,c:'#8A4A0E'});
+  var o=px([33.5115,126.5255]); h+='<ellipse cx="'+o[0]+'" cy="'+o[1]+'" rx="150" ry="70" fill="#DCEAF2" stroke="#4F7A90" stroke-width="2.5" stroke-dasharray="8 7"/>';
+  h+=lbl(o[0]-110,o[1]+74,'舊城區（原都心）',{s:28,b:1,c:'#2E5A71'});
+  // 主要道路（示意）
+  h+='<polyline points="'+pts2([[33.5104,126.4914],[33.4990,126.4920],[33.4893,126.4900]])+'" fill="none" stroke="#C9B9A4" stroke-width="7" stroke-linecap="round"/>';
+  h+='<polyline points="'+pts2([[33.4960,126.4700],[33.4950,126.4920],[33.5010,126.5100],[33.5080,126.5200],[33.5125,126.5260]])+'" fill="none" stroke="#C9B9A4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  // 機場跑道
+  var a=px([33.5104,126.4914]);
+  h+='<rect x="'+(a[0]-95)+'" y="'+(a[1]-9)+'" width="190" height="18" rx="9" fill="#5E574F" transform="rotate(-8 '+a[0]+' '+a[1]+')"/>';
+  h+='<path d="M'+(a[0]-60)+' '+(a[1]+2)+' h120" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" transform="rotate(-8 '+a[0]+' '+a[1]+')"/>';
+  h+=lbl(a[0]-40,a[1]+44,'濟州機場',{s:30,b:1});
+  // 地標
+  h+=mark([33.5163,126.5119],'龍頭岩',{dy:34});
+  h+=mark([33.5178,126.5243],'塔洞海堤',{a:'end',dx:-16,dy:-4});
+  h+=mark([33.5133,126.5222],'牧官衙',{a:'end',dx:-12,dy:24});
+  h+=mark([33.5139,126.5244],'七星路・地下街',{a:'start',dx:22,dy:-14,s:24});
+  h+=mark([33.5122,126.5276],'東門市場',{a:'start',dx:18,dy:14});
+  h+=mark([33.5043,126.5288],'三姓穴',{a:'start',dx:12,dy:8});
+  h+=mark([33.4893,126.4886],'Hotel Leo',{a:'start',dx:20,dy:-16,b:1});
+  // 出圖的方向
+  h+=lbl(8,250,'← 梨湖木馬燈塔',{a:'start',s:24,c:'#4F7A90'});
+  h+=lbl(832,510,'漢拏樹木園 ↓',{a:'end',s:24,c:'#5E574F'});
+  return h;
+}
+
 function buildMap(day){
+  var mode = day.map==='city' ? 'city' : 'island';
+  P = PROJ[mode];
   var svg=$('map');
-  var coast=COAST.map(function(p){var q=px([p[1],p[0]]);return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ');
-  var udo=px([33.503,126.953]), hal=px([33.3617,126.5292]);
-  var pts=day.stops.filter(function(s){return s.ll;});
-  var route=pts.map(function(s){var q=px(s.ll);return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ');
-  var h='';
-  h+='<rect x="0" y="0" width="840" height="454" fill="#DDEBF1"/>';
-  h+='<polygon points="'+coast+'" fill="#F3EBD9" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>';
-  h+='<ellipse cx="'+udo[0]+'" cy="'+udo[1]+'" rx="14" ry="10" fill="#F3EBD9" stroke="#141210" stroke-width="2.5"/>';
-  h+='<path d="M'+(hal[0]-46)+' '+(hal[1]+22)+' L'+hal[0]+' '+(hal[1]-20)+' L'+(hal[0]+46)+' '+(hal[1]+22)+'Z" fill="#B9D3A8" stroke="#141210" stroke-width="2"/>';
-  h+='<path d="M'+(hal[0]-14)+' '+(hal[1]-7)+' L'+hal[0]+' '+(hal[1]-20)+' L'+(hal[0]+14)+' '+(hal[1]-7)+'Z" fill="#fff"/>';
-  h+='<text x="'+hal[0]+'" y="'+(hal[1]+44)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#5E574F" font-family="Noto Sans TC">漢拏山</text>';
-  var lab=[['濟州市',[33.535,126.53]],['西歸浦',[33.222,126.57]],['城山',[33.49,126.90]],['中文',[33.226,126.42]]];
-  lab.forEach(function(l){var q=px(l[1]);h+='<text x="'+q[0]+'" y="'+q[1]+'" text-anchor="middle" font-size="20" fill="#5E574F" font-family="Noto Sans TC">'+l[0]+'</text>';});
-  h+='<polyline points="'+route+'" fill="none" stroke="#141210" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>';
-  pts.forEach(function(s,i){var q=px(s.ll);h+='<circle class="mdot" data-i="'+day.stops.indexOf(s)+'" cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" r="9" fill="#fff" stroke="#141210" stroke-width="3"/>';});
+  svg.setAttribute('viewBox','0 0 '+P.w+' '+P.h);
+  svg.setAttribute('aria-label', mode==='city' ? '濟州市區地圖，標示目前行程位置' : '濟州島地圖，標示目前行程位置');
+  var inMap=function(ll){ var q=px(ll); return q[0]>=-20 && q[0]<=P.w+20 && q[1]>=-20 && q[1]<=P.h+20; };
+  var pts=day.stops.filter(function(s){ return s.ll && inMap(s.ll); });
+  var h = mode==='city' ? cityArt() : islandArt();
+  h+='<polyline points="'+pts2(pts.map(function(s){return s.ll;}))+'" fill="none" stroke="#141210" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round"/>';
+  pts.forEach(function(s){ var q=px(s.ll); h+='<circle class="mdot" data-i="'+day.stops.indexOf(s)+'" cx="'+q[0].toFixed(0)+'" cy="'+q[1].toFixed(0)+'" r="10" fill="#fff" stroke="#141210" stroke-width="3.5"/>'; });
   var f=pts[0]?px(pts[0].ll):[0,0];
-  h+='<g id="pin" class="pin" style="transform:translate('+f[0].toFixed(0)+'px,'+f[1].toFixed(0)+'px)"><circle r="24" fill="#FF8A1E" opacity=".28"/><circle r="14" fill="#FF8A1E" stroke="#141210" stroke-width="3.5"/><path d="M0 -14 q5 -10 15 -9 q-4 9 -15 9z" fill="#3F8A4A" stroke="#141210" stroke-width="2"/></g>';
+  h+='<g id="pin" class="pin" style="transform:translate('+f[0].toFixed(0)+'px,'+f[1].toFixed(0)+'px)"><circle r="26" fill="#FF8A1E" opacity=".3"/><circle r="15" fill="#FF8A1E" stroke="#141210" stroke-width="3.5"/><path d="M0 -15 q5 -10 15 -9 q-4 9 -15 9z" fill="#3F8A4A" stroke="#141210" stroke-width="2"/></g>';
   svg.innerHTML=h;
+  $('mapMode').textContent = mode==='city' ? '濟州市區' : '濟州全島';
 }
 var curDay=null, curStop=-1;
 function setActive(i){
@@ -757,7 +829,7 @@ function stopHTML(s,i,custom){
 function customKey(n){ return 'jeju-custom-day'+n; }
 function renderDay(n, keepScroll){
   var d=DAYS[n-1]; if(!d) d=DAYS[0];
-  curDay={n:d.n, stops:[]}; curStop=-1;
+  curDay={n:d.n, map:d.map, stops:[]}; curStop=-1;
   var custom=lsGet(customKey(d.n),[]).map(function(c){ return {t:c.t,name:c.name,intro:c.note,q:c.place||c.name,ko:c.place,tags:['free'],cid:c.id,custom:true}; });
   var all=d.stops.concat(custom).sort(function(a,b){ return a.t<b.t?-1:a.t>b.t?1:0; });
   curDay.stops=all;
