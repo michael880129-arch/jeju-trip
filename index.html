@@ -132,7 +132,7 @@ section.blk{padding:26px 18px 0}
 .srow .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;border:1.5px solid var(--line);white-space:nowrap}
 .t-flight{background:var(--ink);color:var(--paper)}
-.t-charter{background:var(--blue);color:#fff;border-color:var(--blue)}
+.t-charter,.t-pickup{background:var(--blue);color:#fff;border-color:var(--blue)}
 .t-taxi{background:var(--sun)}
 .t-walk{background:var(--mint)}
 .t-food{background:var(--or-soft)}
@@ -276,7 +276,7 @@ footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
         <div class="s"><b class="disp" style="font-size:22px">22:15</b>　濟州 → 台灣 23:45 ・ 晚班 2 人・20:15 前報到</div>
       </div>
     </div>
-    <p class="fine">航班號碼待補。出發前 72 小時內記得填韓國電子入境卡（見「清單」）。</p>
+    <p class="fine">航班號碼待補。韓國電子入境卡系統維護到 2027/1/6，這次入境要填<b>紙本入境卡</b>（見「清單」）。</p>
   </section>
 
   <section class="blk">
@@ -314,10 +314,10 @@ footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
     <div class="info"><h3>入境韓國 <span>ENTRY</span></h3><div class="in">
       <ul>
         <li><b>K-ETA：不用申請。</b>韓國法務部已把台灣等地區的 K-ETA 豁免延長到 2027/12/31。</li>
-        <li><b>電子入境卡（e-Arrival Card）：一定要填。</b>2026/1/1 起紙本入境卡取消，入境前 72 小時內（韓國時間）上網免費填寫。我們 12/23 09:20 抵達，所以 <b>12/20 09:20 以後</b>才能填。填完把 QR code／PDF 截圖存手機。</li>
+        <li><b>⚠️ 電子入境卡暫停，改填紙本入境卡。</b>韓國電子入境申報系統 12/14 起維護，預計到 2027/1/6，網站填不了。<b>每個人各填一張紙本卡</b>：在飛機上跟空服員拿，或抵達後在入境審查櫃台前的填寫區拿。住宿寫 Hotel Leo（제주시 삼무로 14），電話 +82 64-754-7000。</li>
+        <li><b>SES 自動通關：現場可以順便辦。</b>台灣護照、年滿 17 歲、免費。下飛機後先找 SES 櫃台或問工作人員：如果入境審查前就有櫃台，辦完直接走自動通關，紙本卡也不用交；沒有的話就照常走人工櫃台，入境後可以到 3 樓辦公室補辦（平日 09:00–18:00，12/23 週三有開，約 10 分鐘），下次去韓國就能用。時間趕就跳過，不影響這趟。</li>
         <li>護照效期要 6 個月以上（回程 12/26 起算）。</li>
       </ul>
-      <div class="lk"><a class="pri" href="https://www.e-arrivalcard.go.kr/" target="_blank" rel="noopener">電子入境卡官網</a></div>
     </div></div>
 
     <div class="info"><h3>手機 App <span>APPS</span></h3><div class="in">
@@ -384,7 +384,7 @@ footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
   <section class="blk">
     <h2 class="sec-h"><span class="no disp">02</span><span class="en disp">TRANSPORT</span><span class="zh">交通</span></h2>
     <dl class="kv">
-      <dt>機場↔飯店</dt><dd>計程車約 10–15 分鐘。4 人加行李叫大型車（TaxiXL）或分兩台</dd>
+      <dt>機場↔飯店</dt><dd>12/23 去程：✅ 已訂機場接送。12/26 回程：計程車約 10–15 分鐘，午班、晚班各 2 人，一般計程車就坐得下</dd>
       <dt>12/24、12/25</dt><dd>私人包車 7 人座，Hotel Leo 上下車，<b>每天限 9 小時</b>，不用載行李。兩天共 NT$13,660（每人 NT$3,415）。超時費要先跟業者確認。</dd>
       <dt>市區短程</dt><dd>計程車（Kakao T），4 人分攤比公車方便</dd>
     </dl>
@@ -488,16 +488,16 @@ var DECISIONS = [
 ];
 
 /* 交通/類型標籤：flight 飛機、charter 包車、taxi 計程車、walk 步行、food 用餐、spot 景點、shop 購物、rest 休息、free 自由 */
-var TAGNAME = {flight:'飛機',charter:'包車',taxi:'計程車',walk:'步行',food:'用餐',spot:'景點',shop:'購物',rest:'休息',free:'自由逛'};
+var TAGNAME = {flight:'飛機',charter:'包車',pickup:'接送',taxi:'計程車',walk:'步行',food:'用餐',spot:'景點',shop:'購物',rest:'休息',free:'自由逛'};
 
 var DAYS = [
  {n:1, map:'city', date:'12/23', dow:'三', title:'抵達・濟州市區散步', sub:'早班機抵達 → 熟成到黑豬肉 → 補眠 → 舊市區 → 東門市場夜市',
   stops:[
    {t:'09:20', name:'抵達濟州國際機場', ko:'제주국제공항', tags:['flight'], ll:[33.5104,126.4914], q:'제주국제공항',
-    intro:'通關、領行李。電子入境卡要事先填好，入境時出示護照就好。',
-    tips:['12/20 09:20 以後才能填電子入境卡','班機延誤的話，到 Catchtable 或熟成到的 App 把午餐改晚一點']},
-   {t:'10:30', name:'機場 → Hotel Leo', ko:'호텔 레오', tags:['taxi'], dur:'約 10 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
-    intro:'先把行李寄放在飯店，<b>順便問櫃台今天能不能提早入住</b>。4 人加行李要叫大型車（TaxiXL），或分兩台。',
+    intro:'通關、領行李。電子入境卡系統維護中，<b>每個人要填紙本入境卡</b>（飛機上跟空服員拿）。下飛機先找 SES 自動通關櫃台，有的話現場辦，辦完直接走自動通關。',
+    tips:['紙本入境卡住宿寫 Hotel Leo（제주시 삼무로 14），電話 +82 64-754-7000','班機延誤的話，到 Catchtable 或熟成到的 App 把午餐改晚一點']},
+   {t:'10:30', name:'機場接送 → Hotel Leo', ko:'호텔 레오', tags:['pickup'], dur:'約 10 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'✅ 已訂好機場到飯店的接送，不用自己叫車。先把行李寄放在飯店，<b>順便問櫃台今天能不能提早入住</b>。',
     tips:['入住是 14:00 起；能不能提早入住要看當天有沒有空房，12:00 前入住加收 ₩40,000']},
    {t:'11:30', name:'熟成到 黑豬肉午餐', ko:'숙성도', tags:['walk','food'], dur:'約 1 小時 15 分', ll:[33.4886,126.4877], q:'숙성도 연동', url:'https://maps.app.goo.gl/eAq1YXv6CgTKZVn28',
     intro:'把濟州黑豬肉熟成後再烤，是濟州人氣很高的黑豬肉店，從飯店走路約 5 分鐘。✅ 已預約 12/23 11:30，4 人。',
@@ -635,6 +635,7 @@ var TODOS = [
  {id:'t1', txt:'訂機票', sub:'去程 12/23 06:30；回程 2 人 11:12、2 人 22:15', done:true},
  {id:'t2', txt:'訂住宿：Hotel Leo 3 晚', done:true},
  {id:'t3', txt:'訂 12/24、12/25 包車', sub:'7 人座，Hotel Leo 上下車，每天限 9 小時', done:true},
+ {id:'t3b', txt:'訂 12/23 機場 → Hotel Leo 接送', done:true},
  {id:'t4', txt:'決定首頁 6 題待決定事項'},
  {id:'t5b', txt:'通知包車業者：12/24 改東線、12/25 改西南線', sub:'兩天都在 Hotel Leo 上下車；12/25 如果要等聖誕博物館點燈，確認超時費'},
  {id:'t6b', txt:'訂 12/24 午餐（如果決定吃被褐懷玉）'},
@@ -642,14 +643,14 @@ var TODOS = [
  {id:'t8', txt:'看聖誕博物館 Threads，確認市集時間'},
  {id:'t9', txt:'查 VisitJeju：咸德聖誕樹、阿拉洞聖誕燈的日期'},
  {id:'t10', txt:'出發前一週看 KMA 預報、1100 道路管制'},
- {id:'t11', txt:'12/20 09:20 以後填電子入境卡', sub:'每個人都要填'},
- {id:'t12', txt:'裝 Naver Map／Kakao Map、Kakao T、Papago'},
- {id:'t13', txt:'買 eSIM／網卡'},
+ {id:'t11b', txt:'飛機上拿紙本入境卡，每個人各填一張', sub:'電子入境卡系統維護到 2027/1/6；下飛機先找 SES 櫃台'},
+ {id:'t12b', txt:'裝 Naver Map／Kakao Map、Kakao T、Papago', done:true},
+ {id:'t13b', txt:'買 eSIM／網卡', done:true},
  {id:'t14', txt:'準備冰爪、防水鞋'}
 ];
 
 var PACKING = [
- {h:'證件・錢', items:['護照（效期 6 個月以上）','電子入境卡截圖','機票／訂房確認信截圖','信用卡（2 張不同卡組）','韓元現金（市場、小攤用）']},
+ {h:'證件・錢', items:['護照（效期 6 個月以上）','原子筆（填紙本入境卡）','機票／訂房確認信截圖','信用卡（2 張不同卡組）','韓元現金（市場、小攤用）']},
  {h:'電子產品', items:['手機＋充電線','行動電源（100Wh 以下、有 Wh 標示、隨身帶）','轉接頭（雙圓孔）','eSIM／網卡','耳機']},
  {h:'禦寒（12 月 4–10°C、海邊風大）', items:['防風防水外套','保暖內層／發熱衣','毛帽、圍巾、手套','暖暖包','防水好走的鞋','冰爪（1100 高地）','厚襪子']},
  {h:'日用品', items:['常備藥（腸胃、感冒、止痛）','保濕乳液、護唇膏（很乾）','面紙、濕紙巾','摺疊傘','購物袋（超市要付費買袋子）','換洗衣物 4 天份']}
