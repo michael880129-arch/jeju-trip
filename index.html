@@ -111,6 +111,10 @@ section.blk{padding:26px 18px 0}
 .dhead{padding:12px 18px 0}
 .dhead .ttl{font-weight:900;font-size:17px;margin:0}
 .dhead .sub{font-size:13px;color:var(--mute);margin:2px 0 0}
+.plansw{display:flex;gap:8px;padding:10px 18px 0}
+.plansw:empty{display:none}
+.plansw button{flex:1;min-height:44px;border:2px solid var(--line);background:#fff;font-size:14px;font-weight:700}
+.plansw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .mapbox{position:sticky;top:var(--nav);z-index:20;background:var(--paper);border-bottom:2px solid var(--line);margin-top:12px;padding:6px 10px 6px}
 .mapbox svg{display:block;width:100%;height:auto;max-height:220px}
 .mapbox svg .ml{font-family:'Noto Sans TC',sans-serif;paint-order:stroke;stroke:#FFFBF4;stroke-width:7px;stroke-linejoin:round}
@@ -295,6 +299,7 @@ footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
 <div class="view" id="v-day">
   <div class="dtabs" role="tablist" aria-label="選擇日期" id="dtabs"></div>
   <div class="dhead"><p class="ttl" id="dTitle"></p><p class="sub" id="dSub"></p></div>
+    <div class="plansw" id="planSw" role="group" aria-label="切換雨天版或晴天版"></div>
   <div class="mapbox">
     <svg id="map" viewBox="0 0 840 454" role="img" aria-label="濟州島地圖，標示目前行程位置"></svg>
     <div class="mapstrip"><span class="mapnow" id="mapNow"></span><span class="mapmode" id="mapMode"></span></div>
@@ -412,7 +417,7 @@ footer{padding:30px 18px 50px;font-size:12px;color:var(--mute)}
 </main>
 
 <footer class="wrap">
-  <p>最後更新：<span id="upd">2026/12/21</span>。營業時間與活動日期以官方公告為準，出發前請再確認。<br>行程資料整理自凱翔的 Notion 行程頁。</p>
+  <p>最後更新：<span id="upd">2026/12/23</span>。營業時間與活動日期以官方公告為準，出發前請再確認。<br>行程資料整理自凱翔的 Notion 行程頁。</p>
 </footer>
 
 <script>
@@ -479,7 +484,7 @@ var DAYS = [
     intro:'還有力氣的話，可以改去阿拉洞看聖誕燈（計程車約 15 分鐘）。去年是 11/29 到隔年 1/3，今年的日期還沒公告。'}
   ]},
 
- {n:2, date:'12/24', dow:'四', title:'平安夜・東部海岸', sub:'包車 9 小時：城山日出峰 → 涉地可支 → 海女表演 → 苦盡柑來追劇海岸 → 咸德；晚上漢拏樹木園夜市',
+ {n:2, date:'12/24', dow:'四', title:'平安夜・東部海岸', sub:'☀️ 晴天版，包車 9 小時：城山日出峰 → 涉地可支 → 海女表演 → 苦盡柑來追劇海岸 → 咸德；晚上漢拏樹木園夜市',
   stops:[
    {t:'08:00', name:'Hotel Leo 出發', ko:'호텔 레오', tags:['charter'], dur:'約 1 小時', ll:[33.4893,126.4886], q:'호텔 레오 제주',
     intro:'司機到飯店接。<b>12/21 調整：東線原本排 12/25，跟 12/25 的西南線對調。</b>預報 12/25 下午起有雨、風大，東線幾乎都在海邊戶外，所以改到天氣較好的平安夜，也剛好避開 12/25 國定假日城山的人潮。',
@@ -596,6 +601,58 @@ var DAYS = [
   ]}
 ];
 
+/* ---- 12/24 雨天版（跟晴天版用按鈕切換；預設顯示雨天版） ---- */
+DAYS[1].rain = {
+  sub:'☔ 雨天版：倫敦貝果 → 城山日出峰拍照＋海女麵包 → Fritz → 被褐懷玉 → 涉地可支 → Orrrn → 海岸公路車上看 → Audrant；晚餐改在市區',
+  stops:[
+   {t:'08:00', name:'Hotel Leo 出發', ko:'호텔 레오', tags:['charter'], dur:'約 40 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'司機到飯店接。<b>12/23 調整：</b>12/24 預報有雨，所以多排室內咖啡廳，戶外景點改成下車拍照或車上看。時間都是大概，順序可以依天氣和路況調整。',
+    tips:['要先把新順序傳給包車司機，第一站是倫敦貝果','全程約 9 小時，已經貼著包車上限，超時費先問司機']},
+   {t:'08:40', name:'倫敦貝果博物館 早餐', ko:'런던베이글뮤지엄 제주점', tags:['charter','food'], dur:'約 1 小時', ll:[33.5545,126.7140], q:'런던베이글뮤지엄 제주점',
+    intro:'韓國很紅的貝果店，濟州店在咸德和金寧中間的海邊。早上先來，避開下午的人潮。',
+    sig:['馬鈴薯起司貝果 감자치즈 베이글：最多人推薦，鹹香有飽足感','青蔥貝果 쪽파 베이글：夾滿蔥花奶油乳酪','椒鹽奶油貝果 프레첼 버터 솔트 베이글','Brick Lane 브릭레인：芝麻貝果夾奶油乳酪，配蜂蜜'],
+    tips:['08:00–18:00；路上先用 Catchtable 排隊，內用等得比外帶久','店門口的停車場很貴，請司機停對面的免費停車場','收藏的貼文把它列為踩雷，排太久就外帶']},
+   {t:'10:25', name:'城山日出峰（只拍照）', ko:'성산일출봉', tags:['charter','spot'], dur:'約 20 分', ll:[33.4581,126.9425], q:'성산일출봉',
+    intro:'下雨不登頂，在山下拍照就好。海女表演也先拿掉，天氣不好可能取消。',
+    tips:['雨停、風也不大的話，可以改成登頂（門票 ₩5,000，來回約 1 小時）']},
+   {t:'10:45', name:'城山海女麵包', ko:'성산해녀빵', tags:['walk','food'], dur:'約 15 分', ll:[33.4631,126.9352], q:'성산해녀빵',
+    intro:'日出峰入口旁的小店，賣海女造型的現烤小麵包，常常有人排隊。',
+    sig:['海女麵包 해녀빵：1 個約 ₩4,000，外皮酥、裡面軟，用韓國產的米、牛奶和雞蛋做，趁熱吃'],
+    tips:['08:00–18:30，賣完會提早關','不確定有沒有座位，先當外帶','地址：성산읍 일출로 286']},
+   {t:'11:00', name:'Fritz Coffee 城山店', ko:'프릳츠 제주성산점', tags:['charter','food'], dur:'約 45 分', ll:[33.4595,126.9302], q:'프릳츠 제주성산점',
+    intro:'首爾知名的咖啡品牌，自己烘豆。店裡空間大，1 樓、2 樓都看得到城山日出峰。',
+    sig:['手沖咖啡：有好幾種豆子可以選，咖啡師在吧台現沖','拿鐵 카페라떼','우당땅：花生口味的飲料，喝起來像花生麵茶','現烤麵包：種類多，看當天架上有什麼'],
+    tips:['08:00–19:00','麵包、咖啡站有點多，吃不下就先刪這站，改在涉地可支多留一點時間','地址：성산읍 일출로 222']},
+   {t:'11:45', name:'廣峙其海邊（車上看）', ko:'광치기해변', tags:['charter','spot'], dur:'路過', ll:[33.4520,126.9204], q:'광치기해변',
+    intro:'往午餐的路上會經過，在車上看海和日出峰。雨小再下車拍油菜花（約 ₩1,000／人）。'},
+   {t:'12:00', name:'被褐懷玉 午餐', ko:'피갈회옥', tags:['charter','food'], dur:'約 1 小時 15 分', ll:[33.4370,126.9175], q:'피갈회옥', url:'https://maps.app.goo.gl/342Cw5KEsJqtW1ud7',
+    intro:'✅ 確定吃這家。涉地可支附近的生魚片店，四人套餐大約 NT$3,000。',
+    sig:['鯖魚、白帶魚、甲蝦生魚片拼盤','午餐另有辣炒豬肉'],
+    eat:['訂不到的備案：明珍鮑魚 명진전복（구좌읍 해맞이해안로 1282）：鮑魚石鍋飯；09:30–20:30，週二休'],
+    tips:['⚠️ 一定要先訂位（Catchtable／Naver）：12:00，4 人']},
+   {t:'13:25', name:'涉地可支（下車看看）', ko:'섭지코지', tags:['charter','spot'], dur:'約 15 分', ll:[33.4243,126.9308], q:'섭지코지',
+    intro:'風雨不大就下車拍照，太大就跳過。',
+    eat:['想躲雨：Seogwipean Bakery 서귀피안 베이커리，就在旁邊的新陽海邊，有大片海景窗；08:00–19:00']},
+   {t:'14:00', name:'Orrrn 海景咖啡廳', ko:'카페 오른', tags:['charter','food','rest'], dur:'約 1 小時', ll:[33.4718,126.9158], q:'카페 오른 성산',
+    intro:'清水模和大片落地窗的大型咖啡廳，坐在室內就能看海和牛島。',
+    sig:['Orrrn 拿鐵 오른라떼：店裡的招牌飲料','冰淇淋可頌瑪芬 아이스크림크러핀','鹽可頌 소금빵、菠蘿鹽可頌','漢拏峰果汁：用新鮮漢拏峰打的'],
+    tips:['10:00–19:00','評價多半是景觀和甜點好，飲料普通','地址：성산읍 해맞이해안로 2714']},
+   {t:'15:00', name:'🎬 追劇海岸（車上看）', ko:'하도 → 세화 → 김녕', tags:['charter','spot'], dur:'約 50 分', ll:[33.5256,126.8603], q:'세화해수욕장',
+    intro:'《苦盡柑來遇見你》的下道、細花、金寧海岸，沿海岸公路往咸德開，在車上看。雨小再下車拍照。'},
+   {t:'15:50', name:'Audrant Bakery＋咸德海灘', ko:'오드랑베이커리', tags:['charter','food'], dur:'約 40 分', ll:[33.5421,126.6716], q:'오드랑베이커리 함덕',
+    intro:'咸德海灘旁的人氣麵包店，海灘和聖誕樹順路看（今年有沒有聖誕樹還沒公告）。',
+    sig:['大蒜法棍 마농바게트：一定要買，外酥內軟、蒜味濃，中間抹了厚厚的甜醬，四人分一份剛好','天使圈 엔젤링','核桃派 호두파이'],
+    tips:['07:00–22:00','座位不多，沒位子就外帶當宵夜','地址：조천읍 조함해안로 552-3']},
+   {t:'16:35', name:'咸德 → Hotel Leo', ko:'호텔 레오', tags:['charter'], dur:'約 30 分', ll:[33.4893,126.4886], q:'호텔 레오 제주',
+    intro:'約 17:05 回到飯店，包車約 9 小時。回房間休息、換掉濕衣服。'},
+   {t:'19:00', name:'市區平安夜晚餐', ko:'88돼지', tags:['walk','food'], ll:[33.4888,126.4895], q:'88돼지 제주 연동', url:'https://maps.app.goo.gl/B5MnmcxuvzJ41Dnq5',
+    intro:'漢拏樹木園夜市<b>下雨休市</b>，改在飯店附近吃。平安夜餐廳難訂，要先打電話訂位。',
+    eat:['88돼지：飯店旁邊的黑豬肉，可以預約；16:00 開到凌晨','蓮洞豬 연동돼지（제원길 8）：黑豬肉，店員全程代烤；17:00–03:00','Kkui Kkui 烤肉 꾸이꾸이（제원길 19）：蒜味排骨、嫩豆腐鍋；17:00–04:00'],
+    tips:['雨停的話再改回漢拏樹木園夜市（18:00–22:00），出發前先確認有開']}
+  ]
+};
+var plan2='rain';
+
 var TODOS = [
  {id:'t1', txt:'訂機票', sub:'去程 12/23 06:30；回程 2 人 11:12、2 人 22:15', done:true},
  {id:'t2', txt:'訂住宿：Hotel Leo 3 晚', done:true},
@@ -603,6 +660,8 @@ var TODOS = [
  {id:'t3b', txt:'訂 12/23 機場 → Hotel Leo 接送', done:true},
  {id:'t4', txt:'決定首頁的待決定事項'},
  {id:'t5b', txt:'通知包車業者：12/24 改東線、12/25 改西南線', sub:'兩天都在 Hotel Leo 上下車；12/25 改 09:00 出發，路線：御里牧（御乘生岳）→ 1100 高地 → 西歸浦偶來市場 → Father’s Garden → 山茶花之丘 → 聖誕博物館；要等點燈的話確認超時費'},
+ {id:'t5c', txt:'把 12/24 雨天版順序傳給司機', sub:'倫敦貝果 → 城山日出峰 → 海女麵包 → Fritz → 廣峙其 → 被褐懷玉 → 涉地可支 → Orrrn → 海岸公路 → Audrant → Hotel Leo'},
+ {id:'t6c', txt:'12/24 下雨：訂市區晚餐', sub:'漢拏樹木園夜市下雨休市；飯店旁 88돼지 可以預約'},
  {id:'t6b', txt:'訂 12/24 午餐：被褐懷玉', sub:'12:00，4 人（Catchtable／Naver）'},
  {id:'t7c', txt:'12/25 午餐當天決定（看海的豬、天一餃子、88湯飯）', sub:'12:15，4 人；바다를본돼지 064-900-1005；천일만두 +82 64-733-9799（Catchtable）'},
  {id:'t7', txt:'確認 12/25 晚餐：宇進解酒湯本館有開', sub:'不能訂位；打電話 064-757-3393 問國定假日有沒有營業'},
@@ -668,7 +727,7 @@ function renderDecisions(){
 function renderOverview(){
   $('ovList').innerHTML = DAYS.map(function(d){
     var n = d.stops.filter(function(s){return s.dec;}).length;
-    return '<a href="#day'+d.n+'"><span class="d disp">'+d.date.split('/')[1]+'<small>'+d.date+'（'+d.dow+'）</small></span><span><span class="h">DAY '+d.n+'｜'+esc(d.title)+'</span><br><span class="s">'+esc(d.sub)+'</span></span><span class="arrow" aria-hidden="true">→</span></a>';
+    return '<a href="#day'+d.n+'"><span class="d disp">'+d.date.split('/')[1]+'<small>'+d.date+'（'+d.dow+'）</small></span><span><span class="h">DAY '+d.n+'｜'+esc(d.title)+'</span><br><span class="s">'+esc(d.rain&&plan2==='rain'?d.rain.sub:d.sub)+'</span></span><span class="arrow" aria-hidden="true">→</span></a>';
   }).join('');
 }
 
@@ -798,6 +857,7 @@ function stopHTML(s,i,custom){
   h+='<div class="sdet" id="sd'+i+'">';
   if(s.intro) h+='<p>'+(custom?esc(s.intro):s.intro)+'</p>';
   if(s.tips&&s.tips.length) h+='<ul class="tips">'+s.tips.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  if(s.sig&&s.sig.length) h+='<div class="buy"><b>MUST TRY 招牌必點</b><ul>'+s.sig.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
   if(s.eat&&s.eat.length) h+='<div class="buy"><b>EAT 可選餐廳</b><ul>'+s.eat.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
   if(s.order&&s.order.length) h+='<div class="buy"><b>ORDER 點餐建議（4 人）</b><ul>'+s.order.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
   if(s.buy&&s.buy.length) h+='<div class="buy"><b>BUY LIST 購物推薦</b><ul>'+s.buy.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
@@ -809,14 +869,16 @@ function stopHTML(s,i,custom){
 function customKey(n){ return 'jeju-custom-day'+n; }
 function renderDay(n, keepScroll){
   var d=DAYS[n-1]; if(!d) d=DAYS[0];
+  var pl=(d.rain&&plan2==='rain')?d.rain:d;
   curDay={n:d.n, map:d.map, stops:[]}; curStop=-1;
   var custom=lsGet(customKey(d.n),[]).map(function(c){ return {t:c.t,name:c.name,intro:c.note,q:c.place||c.name,ko:c.place,tags:['free'],cid:c.id,custom:true}; });
-  var all=d.stops.concat(custom).sort(function(a,b){ return a.t<b.t?-1:a.t>b.t?1:0; });
+  var all=pl.stops.concat(custom).sort(function(a,b){ return a.t<b.t?-1:a.t>b.t?1:0; });
   curDay.stops=all;
   // tabs
   $('dtabs').innerHTML=DAYS.map(function(x){ return '<button role="tab" type="button" aria-selected="'+(x.n===d.n)+'" data-day="'+x.n+'">'+x.date.split('/')[1]+'<small>'+x.date+'（'+x.dow+'）</small></button>'; }).join('');
   $('dTitle').textContent='DAY '+d.n+'｜'+d.title;
-  $('dSub').textContent=d.sub;
+  $('dSub').textContent=pl.sub;
+  $('planSw').innerHTML=d.rain?[['rain','☔ 雨天版'],['sun','☀️ 晴天版']].map(function(x){ return '<button type="button" data-plan="'+x[0]+'" aria-pressed="'+(plan2===x[0])+'">'+x[1]+'</button>'; }).join(''):'';
   buildMap(curDay);
   var h='';
   all.forEach(function(s,i){ h+=stopHTML(s,i,!!s.custom); });
@@ -843,6 +905,8 @@ document.addEventListener('click',function(e){
   if(row){ var st=row.parentNode, open=!st.classList.contains('open'); st.classList.toggle('open',open); row.setAttribute('aria-expanded',open); setActive(+st.dataset.i); return; }
   var tab=e.target.closest('#dtabs button');
   if(tab){ location.hash='#day'+tab.dataset.day; return; }
+  var pb=e.target.closest('[data-plan]');
+  if(pb){ plan2=pb.dataset.plan; renderDay(curDay.n,true); renderOverview(); return; }
   if(e.target.id==='addOpen'){ $('addForm').classList.add('on'); e.target.style.display='none'; $('fN').focus(); return; }
   if(e.target.id==='addCancel'){ $('addForm').classList.remove('on'); $('addOpen').style.display=''; return; }
   var del=e.target.getAttribute && e.target.getAttribute('data-del');
